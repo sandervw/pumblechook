@@ -34,8 +34,8 @@ The exact words and links the scene carries. The CEO signs this file off; the si
 - **Live site:** https://wordleaves.com
 - **Repository:** none (private)
 
-### Fiction Fingerprint
+### Lucencies
 
-- **Logline:** Me vs. ten of the finest fantasy and weird-fiction authors to ever bless our atmosphere with their literary exhalations.
+- **Logline:** Want to write Your Fiction the way I write My Fiction? This is the app I built to do it.
 - **Live site:** https://lucencies.com
-- **Repository:** https://github.com/sandervw/Fiction-Fingerprint
+- **Repository:** https://github.com/sandervw/lucencies
