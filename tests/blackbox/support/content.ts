@@ -45,10 +45,10 @@ export const projects: Project[] = [
     repositoryLink: null,
   },
   {
-    name: "Fiction Fingerprint",
+    name: "Lucencies",
     logline:
-      "Me vs. ten of the finest fantasy and weird-fiction authors to ever bless our atmosphere with their literary exhalations.",
+      "Want to write Your Fiction the way I write My Fiction? This is the app I built to do it.",
     liveSiteLink: "https://lucencies.com",
-    repositoryLink: "https://github.com/sandervw/Fiction-Fingerprint",
+    repositoryLink: "https://github.com/sandervw/lucencies",
   },
 ];
