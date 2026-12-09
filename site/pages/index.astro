@@ -1,15 +1,26 @@
 ---
 import { parsePortfolio } from "../../core/portfolio/index.ts";
 import background from "../art/background.webp";
+import { TALL } from "../compositions/tall-layout.ts";
 import Tall from "../compositions/Tall.astro";
+import { WIDE } from "../compositions/wide-layout.ts";
 import Wide from "../compositions/Wide.astro";
 import { PORTFOLIO_CONTENT } from "../content/portfolio.ts";
+import { FONTS } from "../fonts.ts";
 
-// The fonts both compositions letter with.
-const FONTS = ["grenze-gotisch-latin-600-normal", "im-fell-dw-pica-latin-400-italic", "yellowtail-latin-400-normal"];
+// Phones and other tall screens get the tall composition.
+const TALL_SCREEN = "(max-aspect-ratio: 9/10)";
+const WIDE_SCREEN = `not all and ${TALL_SCREEN}`;
+const SCREEN_RULES = `@media ${WIDE_SCREEN} { #${TALL.id} { display: none; } } @media ${TALL_SCREEN} { #${WIDE.id} { display: none; } }`;
+const FONT_RULES = Object.values(FONTS)
+  .map((font) => `@font-face { font-family: "${font.family}"; font-style: ${font.style}; font-display: block; src: url("${font.path}") format("woff2"); }`)
+  .join(" ");
+// The styles letter with these families by role, e.g. var(--font-name).
+const FAMILY_RULES = `:root { ${Object.entries(FONTS)
+  .map(([role, font]) => `--font-${role}: "${font.family}";`)
+  .join(" ")} }`;
 // Loglines use the upright face, and only the wide composition prints them.
-const LOGLINE_FONT = "im-fell-dw-pica-latin-400-normal";
-const WIDE_SCREEN = "not all and (max-aspect-ratio: 9/10)";
+const EVERYWHERE_FONTS = [FONTS.name, FONTS.aside, FONTS.script];
 
 const parsed = parsePortfolio(PORTFOLIO_CONTENT);
 if (Array.isArray(parsed)) {
@@ -27,8 +38,10 @@ if (Array.isArray(parsed)) {
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <!-- The water and the lettering are fetched first; the other pieces follow. -->
     <link rel="preload" as="image" href={background.src} fetchpriority="high" />
-    {FONTS.map((font) => <link rel="preload" as="font" type="font/woff2" href={`/fonts/${font}.woff2`} crossorigin />)}
-    <link rel="preload" as="font" type="font/woff2" href={`/fonts/${LOGLINE_FONT}.woff2`} crossorigin media={WIDE_SCREEN} />
+    {EVERYWHERE_FONTS.map((font) => <link rel="preload" as="font" type="font/woff2" href={font.path} crossorigin />)}
+    <link rel="preload" as="font" type="font/woff2" href={FONTS.sentence.path} crossorigin media={WIDE_SCREEN} />
+    <style set:html={`${FONT_RULES} ${FAMILY_RULES}`}></style>
+    <style set:html={SCREEN_RULES}></style>
   </head>
   <body>
     <main>
@@ -37,3 +50,17 @@ if (Array.isArray(parsed)) {
     </main>
   </body>
 </html>
+
+<script>
+  import { TALL } from "../compositions/tall-layout.ts";
+  import { WIDE } from "../compositions/wide-layout.ts";
+  import { runScene } from "../scene/scene.ts";
+
+  for (const layout of [WIDE, TALL]) {
+    const scene = document.querySelector(`#${layout.id}`);
+    if (!scene) {
+      throw new Error(`The page lacks its #${layout.id} picture.`);
+    }
+    runScene(scene, layout);
+  }
+</script>

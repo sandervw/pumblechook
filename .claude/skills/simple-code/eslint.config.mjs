@@ -2,24 +2,19 @@
 import { defineConfig } from "eslint/config";
 import astro from "eslint-plugin-astro";
 import typescriptEslint from "typescript-eslint";
+import sharedSettings from "./rules.json" with { type: "json" };
 
-// Keep in sync with BANNED_WORDS in scripts/rules.py.
-const BANNED_WORDS = [
-  "acc", "addr", "arg", "args", "attr", "attrs", "avg", "btn", "buf",
-  "calc", "cfg", "cls", "cmd", "cnt", "conf", "conn", "csv", "ctx",
-  "cur", "curr", "desc", "dest", "dict", "dir", "doc", "dst", "elem",
-  "env", "err", "evt", "exc", "exe", "expr", "fmt", "func", "gen",
-  "hdr", "html", "http", "https", "idx", "img", "impl", "init", "iter",
-  "json", "kwargs", "len", "lib", "lst", "mgr", "msg", "num", "obj",
-  "opt", "opts", "param", "params", "pkg", "pos", "prev", "proc",
-  "prop", "ptr", "pwd", "qty", "recv", "ref", "req", "res", "resp",
-  "ret", "seq", "sql", "src", "srv", "str", "tmp", "txt", "usr",
-  "util", "utils", "uuid", "val", "vals", "var", "vars", "xml",
-];
+const { bannedWords, minimumNameLength, allowedShortNames, exemptNames } = sharedSettings;
+const { typescriptSuffixes, astroSuffixes, declarationSuffix, coreFolder, skippedFolders } = sharedSettings;
+/** Return one glob per suffix, so a lone suffix still matches. */
+const filesEnding = (suffixes, folder = "**") => suffixes.map((suffix) => `${folder}/*.${suffix}`);
+const IGNORED = [...skippedFolders.map((folder) => `**/${folder}/**`), `**/*.${declarationSuffix}`];
+const BOOLEAN_FLAG_MESSAGE = "Boolean flag parameter (2, 5); split the function or use an enum.";
+const CLOCK_MESSAGE = "Core code reads the clock (1); pass the time in.";
 
-const lowerWords = BANNED_WORDS.join("|");
-const capitalWords = BANNED_WORDS.map((word) => word[0].toUpperCase() + word.slice(1)).join("|");
-const upperWords = BANNED_WORDS.map((word) => word.toUpperCase()).join("|");
+const lowerWords = bannedWords.join("|");
+const capitalWords = bannedWords.map((word) => word[0].toUpperCase() + word.slice(1)).join("|");
+const upperWords = bannedWords.map((word) => word.toUpperCase()).join("|");
 const bannedNamePattern = [
   `(^|_)(${lowerWords})($|_|[A-Z0-9])`,
   `[a-z0-9](${capitalWords})($|_|[A-Z0-9])`,
@@ -33,15 +28,15 @@ const MODULE_STATE = {
 };
 const BOOLEAN_FLAG = {
   selector: ":matches(FunctionDeclaration, MethodDefinition > FunctionExpression) > Identifier[typeAnnotation.typeAnnotation.type='TSBooleanKeyword']",
-  message: "Boolean flag parameter (2, 5); split the function or use an enum.",
+  message: BOOLEAN_FLAG_MESSAGE,
 };
 const BOOLEAN_DEFAULT = {
   selector: ":matches(FunctionDeclaration, MethodDefinition > FunctionExpression) > AssignmentPattern[right.raw=/^(true|false)$/]",
-  message: "Boolean flag parameter (2, 5); split the function or use an enum.",
+  message: BOOLEAN_FLAG_MESSAGE,
 };
 const CLOCK_READ = {
   selector: "NewExpression[callee.name='Date'][arguments.length=0]",
-  message: "Core code reads the clock (1); pass the time in.",
+  message: CLOCK_MESSAGE,
 };
 
 const SIMPLE_RULES = {
@@ -50,7 +45,10 @@ const SIMPLE_RULES = {
   "max-params": ["error", 4],
   "no-else-return": ["error", { allowElseIf: false }],
   "no-empty": ["error", { allowEmptyCatch: false }],
-  "id-length": ["error", { min: 3, exceptions: ["id", "_"], properties: "never" }],
+  "id-length": [
+    "error",
+    { min: minimumNameLength, exceptions: [...allowedShortNames, ...exemptNames], properties: "never" },
+  ],
   "@typescript-eslint/naming-convention": [
     "error",
     {
@@ -64,11 +62,11 @@ const SIMPLE_RULES = {
 
 /** Simple-code lint rules for TypeScript and Astro. */
 export default defineConfig(
-  { ignores: ["**/node_modules/**", "**/dist/**", "**/build/**", "**/*.d.ts"] },
+  { ignores: IGNORED },
   // Parses frontmatter and splits each script into its own file.
   ...astro.configs["flat/base"],
   {
-    files: ["**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}"],
+    files: filesEnding(typescriptSuffixes),
     languageOptions: {
       parser: typescriptEslint.parser,
       parserOptions: { ecmaFeatures: { jsx: true } },
@@ -77,12 +75,12 @@ export default defineConfig(
     rules: SIMPLE_RULES,
   },
   {
-    files: ["**/*.astro"],
+    files: filesEnding(astroSuffixes),
     plugins: { "@typescript-eslint": typescriptEslint.plugin },
     rules: SIMPLE_RULES,
   },
   {
-    files: ["**/core/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}"],
+    files: filesEnding(typescriptSuffixes, `**/${coreFolder}/**`),
     rules: {
       "no-restricted-globals": [
         "error",
@@ -93,7 +91,7 @@ export default defineConfig(
       ],
       "no-restricted-properties": [
         "error",
-        { object: "Date", property: "now", message: "Core code reads the clock (1); pass the time in." },
+        { object: "Date", property: "now", message: CLOCK_MESSAGE },
         { object: "Math", property: "random", message: "Core code uses randomness (1); pass a seed in." },
       ],
       "no-restricted-imports": [

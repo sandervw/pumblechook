@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { ownerMark, projects } from "./support/content";
-import { stubOutsideSites } from "./support/visitor";
+import { normalise, stubOutsideSites } from "./support/visitor";
 
 interface TabStop {
   address: string;
@@ -8,12 +8,13 @@ interface TabStop {
   area: { x: number; y: number; width: number; height: number };
 }
 
-const normalise = (address: string) => new URL(address).href;
+// More Tab presses than the page has links.
+const TAB_LIMIT = 80;
 
 /** Presses Tab through the whole page, noting each stop. */
 async function tabThroughPage(page: Page): Promise<TabStop[]> {
   const stops: TabStop[] = [];
-  for (let presses = 0; presses < 80; presses += 1) {
+  for (let presses = 0; presses < TAB_LIMIT; presses += 1) {
     await page.keyboard.press("Tab");
     const focused = page.locator(":focus");
     if ((await focused.count()) === 0) break;
@@ -79,13 +80,13 @@ test("UC-12 Tab visits every link in sheet order with a mark", async ({
   }
 });
 
-test("UC-12 Enter on a focused link opens it", async ({ page, baseURL }) => {
-  await stubOutsideSites(page, baseURL ?? "http://localhost:8787");
+test("UC-12 Enter on a focused link opens it", async ({ page }) => {
+  await stubOutsideSites(page);
   await page.goto("/");
   const firstProject = projects[0];
   const nameLink = page.getByRole("link", { name: firstProject.name, exact: true });
 
-  for (let presses = 0; presses < 80; presses += 1) {
+  for (let presses = 0; presses < TAB_LIMIT; presses += 1) {
     await page.keyboard.press("Tab");
     if (await nameLink.evaluate((link) => link === document.activeElement)) {
       break;

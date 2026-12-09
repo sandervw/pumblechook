@@ -26,7 +26,7 @@ Agents only test, review, or build one part. Planning, research, architecture, u
 - **Tester**: `blackbox-tester`.
 - **Reviewers**: `simplicity-reviewer`, `architecture-reviewer`, and `security-reviewer`.
 
-Every code PR gets `simplicity-reviewer` and `architecture-reviewer`. Changes to deploy config (`wrangler.jsonc`, `public/_headers`), `.github/`, or `.claude/` hooks, settings, and `project.json` also get `security-reviewer`. After a reviewer passes on the PR's latest commit, post `Simplicity review: PASS (<sha7>)`, `Architecture review: PASS (<sha7>)`, or `Security review: PASS (<sha7>)` with `gh pr comment`.
+Every code PR gets `simplicity-reviewer` and `architecture-reviewer`. Changes to the `securityPaths` in `.claude/project.json` also get `security-reviewer`. After a reviewer passes on the PR's latest commit, post `Simplicity review: PASS (<sha7>)`, `Architecture review: PASS (<sha7>)`, or `Security review: PASS (<sha7>)` with `gh pr comment`.
 ## Stack
 
 TypeScript on Node 24 with npm. Astro with static output. Cloudflare Workers static assets, deployed by Workers Builds. Playwright, dependency-cruiser, ESLint.

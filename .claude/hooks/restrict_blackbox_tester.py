@@ -17,17 +17,6 @@ URL_UNSAFE = re.compile(r"[\s\x00-\x1f\\]")
 PATH_TOOLS = {"Read": "file_path", "Write": "file_path", "Edit": "file_path", "Grep": "path", "Glob": "path"}
 
 
-def project_root():
-    """Return the project root with symlinks resolved."""
-    return os.path.normcase(os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR", ".")))
-
-
-def blackbox_settings(root):
-    """Read the blackbox block from the project config."""
-    with open(os.path.join(root, ".claude", "project.json"), encoding="utf-8") as config_file:
-        return json.load(config_file)["blackbox"]
-
-
 def resolve(raw_path, root):
     """Resolve a path against the root, following symlinks."""
     return os.path.normcase(os.path.realpath(os.path.join(root, raw_path)))
@@ -109,9 +98,11 @@ def find_violation(tool_name, tool_input, root, settings):
 def main():
     """Exit 2 when the tool call is blocked or unreadable."""
     try:
+        from project import project_root, project_settings
+
         payload = json.load(sys.stdin)
-        root = project_root()
-        settings = blackbox_settings(root)
+        root = os.path.normcase(os.path.realpath(project_root()))
+        settings = project_settings("blackbox")
         reason = find_violation(payload["tool_name"], payload.get("tool_input", {}), root, settings)
     except Exception as error:  # noqa: BLE001 - fail closed on any surprise
         reason = f"Hook failed, so the call is blocked: {error!r}"

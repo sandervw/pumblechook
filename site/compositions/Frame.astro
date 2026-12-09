@@ -1,0 +1,36 @@
+---
+// One composition's picture: its paints, water, and paper grain.
+import background from "../art/background.webp";
+import type { Point } from "../scene/limb.ts";
+import { paintsOf } from "./paint.ts";
+import Paints from "./Paints.astro";
+
+interface Props {
+  /** The composition's id, frame, and glow. */
+  layout: { id: string; frame: Point; glow: { centre: Point; radius: number } };
+}
+
+const { id, frame, glow } = Astro.props.layout;
+const [width, height] = frame;
+const paint = paintsOf(id);
+// The picture fills what its frame allows of the visible screen.
+const fit = `width: min(100vw, 100svh * ${width} / ${height}); aspect-ratio: ${width} / ${height}`;
+---
+
+<svg id={id} class="scene" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid meet" role="presentation" style={fit}>
+  <Paints prefix={id} frame={frame} glow={glow} />
+
+  <g aria-hidden="true">
+    <image href={background.src} width={width} height={height} preserveAspectRatio="xMidYMid slice"></image>
+    <image class="light" href={background.src} width={width} height={height} preserveAspectRatio="xMidYMid slice"></image>
+  </g>
+
+  <slot />
+
+  <!-- One sheet of paper grain over everything, words too, flattens the collage. -->
+  <g aria-hidden="true" pointer-events="none">
+    <rect width={width} height={height} fill={paint("vignette")}></rect>
+    <rect class="grain" width={width} height={height} fill={paint("grain")}></rect>
+    <rect class="parchment" width={width} height={height}></rect>
+  </g>
+</svg>

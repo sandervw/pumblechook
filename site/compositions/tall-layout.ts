@@ -1,4 +1,4 @@
-// The tall layout for phones, in a 390 by 844 frame.
+// The tall layout, for phones.
 
 import type { Eye } from "../scene/eyes.ts";
 import type { Curve, Limb, Point } from "../scene/limb.ts";
@@ -18,8 +18,15 @@ const ARMS: readonly (Limb & Lettering)[] = [
   { curve: [[-10, 650], [230, 690], [420, 625]], rootWidth: 88, tipWidth: 44, nameSize: NAME_SIZE, textSize: CODE_SIZE, textStart: 95, tuck: ARM_TUCK },
 ];
 
-/** The body's outline: upside down, along the top of the screen. */
-const BODY = { x: -400, y: -218, width: 800, height: 435, transform: "translate(185 -10) rotate(180)" };
+/** The frame, and where its glow is brightest. */
+const FRAME: Point = [390, 844];
+const GLOW = { centre: [200, 70] as Point, radius: 700 };
+
+/** The body upside down along the top; its paint spans the frame. */
+const BODY = {
+  art: { x: -400, y: -218, width: 800, height: 435, transform: "translate(185 -10) rotate(180)" },
+  paint: { x: -20, y: -20, width: FRAME[0] + 40, height: 260 },
+};
 
 /** The whale's rib along the bottom; art and text share a place. */
 const RIB: Lettering & { curve: Curve; place: string; art: { width: number; height: number } } = {
@@ -53,9 +60,5 @@ const WATER: Water = {
   starts: [[90, 486], [296, 500], [150, 504], [244, 482]],
 };
 
-/** The frame, and where its glow is brightest. */
-const FRAME: Point = [390, 844];
-const GLOW = { centre: [200, 70] as Point, radius: 700 };
-
 /** Where the tall composition puts every piece. */
-export const TALL = { frame: FRAME, glow: GLOW, arms: ARMS, body: BODY, rib: RIB, weed: WEED, eyes: EYES, tattoos: TATTOOS, water: WATER };
+export const TALL = { id: "tall", frame: FRAME, glow: GLOW, arms: ARMS, body: BODY, rib: RIB, weed: WEED, eyes: EYES, tattoos: TATTOOS, water: WATER };

@@ -1,11 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { partOf, pictureArea, shareOfPaint } from "./support/visitor";
+import { DESKTOP_WINDOW, EMPTY_WATER, partOf, pictureArea, shareOfPaint } from "./support/visitor";
 
 // The large eye, as shares of the picture: left, top, right, bottom.
 const LARGE_EYE = [0.03, 0.01, 0.22, 0.34];
-const EMPTY_WATER = [0.37, 0.78, 0.38, 0.79];
 
-test.use({ viewport: { width: 1280, height: 800 } });
+test.use({ viewport: DESKTOP_WINDOW });
 
 test("UC-16 an eye stares wide at the pointer, then settles", async ({ page, browser }) => {
   test.slow();

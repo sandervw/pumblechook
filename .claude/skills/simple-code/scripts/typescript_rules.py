@@ -7,9 +7,9 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from rules import MAX_COMMENT_WORDS, Finding, Severity, check_file_length
+from rules import DECLARATION_SUFFIX, SHARED_SETTINGS, Finding, Severity, check_comment_words, check_file_length
 
-TYPESCRIPT_SUFFIXES = {".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"}
+TYPESCRIPT_SUFFIXES = {f".{suffix}" for suffix in SHARED_SETTINGS["typescriptSuffixes"]}
 ESLINT_CONFIG = Path(__file__).resolve().parent.parent / "eslint.config.mjs"
 QUOTES = {"'", '"', "`"}
 EXPORT_PATTERN = re.compile(
@@ -73,10 +73,7 @@ def check_comment_length(path: str, source: str) -> list[Finding]:
     """Fail any comment or JSDoc block longer than the word limit."""
     findings = []
     for line, text in find_comments(source):
-        word_count = len(text.replace("*", " ").split())
-        if word_count > MAX_COMMENT_WORDS:
-            message = f"comment has {word_count} words; limit is {MAX_COMMENT_WORDS}"
-            findings.append(Finding(path, line, "comment-length", message, Severity.FAIL))
+        findings += check_comment_words(path, line, text.replace("*", " "))
     return findings
 
 
@@ -128,7 +125,7 @@ def run_eslint(paths: list[str]) -> list[Finding]:
     """Run ESLint once per project folder and convert its findings."""
     projects: dict[tuple[str, Path], list[str]] = {}
     findings = []
-    for path in (path for path in paths if not path.endswith(".d.ts")):
+    for path in (path for path in paths if not path.endswith(DECLARATION_SUFFIX)):
         located = find_eslint(path)
         if located is None:
             findings.append(Finding(path, 1, "eslint", "eslint is not installed; lint checks skipped", Severity.WARN))
@@ -158,6 +155,6 @@ def lint_project(executable: str, project_folder: Path, paths: list[str]) -> lis
 
 def check_typescript(path: str, source: str) -> list[Finding]:
     """Run every TypeScript check except ESLint on one file's source."""
-    if path.endswith(".d.ts"):
+    if path.endswith(DECLARATION_SUFFIX):
         return []
     return check_comment_length(path, source) + check_jsdoc_presence(path, source) + check_file_length(path, source)

@@ -1,7 +1,7 @@
 // Arms wriggle slowly, and rest while a visitor reaches them.
 
 import { findPieces } from "./find.ts";
-import { centreLine, firstWriggle, linePath, outlinePath, type Limb } from "./limb.ts";
+import { armWriggle, centreLine, firstWriggle, linePath, outlinePath, type Limb } from "./limb.ts";
 
 const BASE_PACE = 0.00045;
 const PACE_STEP = 0.00006;
@@ -36,7 +36,7 @@ export function findArms(scene: Element, limbs: readonly Limb[]): Arm[] {
 
 /** Redraw an arm's paper and the line its text follows. */
 function pose(arm: Arm): void {
-  const points = centreLine(arm.limb.curve, { strength: 1, phase: arm.phase });
+  const points = centreLine(arm.limb.curve, armWriggle(arm.phase));
   const outline = outlinePath(arm.limb, points);
   for (const paper of arm.papers) {
     paper.setAttribute("d", outline);

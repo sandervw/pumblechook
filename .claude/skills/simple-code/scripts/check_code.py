@@ -24,7 +24,10 @@ from rules import (
 from typescript_rules import TYPESCRIPT_SUFFIXES, check_typescript, run_eslint
 
 LINTED_SUFFIXES = TYPESCRIPT_SUFFIXES | ASTRO_SUFFIXES
-CHECKED_SUFFIXES = {".py", ".md"} | LINTED_SUFFIXES | OTHER_CODE_SUFFIXES
+PYTHON_SUFFIX = ".py"
+MARKDOWN_SUFFIX = ".md"
+CODE_SUFFIXES = {PYTHON_SUFFIX} | LINTED_SUFFIXES | OTHER_CODE_SUFFIXES
+CHECKED_SUFFIXES = {MARKDOWN_SUFFIX} | CODE_SUFFIXES
 
 
 def check_python(path: str, source: str) -> list[Finding]:
@@ -54,9 +57,9 @@ def check_markdown(path: str, text: str) -> list[Finding]:
 def check_file(path: Path) -> list[Finding]:
     """Dispatch one file to the checks for its type."""
     text = path.read_text(encoding="utf-8")
-    if path.suffix == ".py":
+    if path.suffix == PYTHON_SUFFIX:
         return check_python(str(path), text)
-    if path.suffix == ".md":
+    if path.suffix == MARKDOWN_SUFFIX:
         return check_markdown(str(path), text)
     if path.suffix in TYPESCRIPT_SUFFIXES:
         return check_typescript(str(path), text)

@@ -45,7 +45,7 @@ Keep momentum. A question that can wait until after the MVP goes to "Parked" in 
 
 1. **`CLAUDE.md`**: fill every `[bracketed]` placeholder: project name, one-line description, stack, commands, agents, and the paths the security review covers.
 2. **Engineer agents**: one per major part, from [engineer-template.md](engineer-template.md), in `.claude/agents/`.
-3. **`.claude/project.json`**: the black-box test and start commands, safe flags, allowed tools and hosts; the code suffixes and security paths for the merge gate.
+3. **`.claude/project.json`**: the black-box test and start commands, safe flags, allowed tools and hosts; the security paths for the merge gate.
 4. **`blackbox-tester`**: add the tester's browser, device, or API tools to its `tools` line.
 5. **simple-code**: a language pack for any language the checker lacks (see the skill's "Language packs").
 6. **Boundary check**: the import-boundary tool from the agenda, with its config and a command.

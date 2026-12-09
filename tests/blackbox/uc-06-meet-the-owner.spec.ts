@@ -2,11 +2,8 @@ import { expect, test } from "@playwright/test";
 import { ownerMark } from "./support/content";
 import { followAndReturn, linkTo, stubOutsideSites } from "./support/visitor";
 
-test("UC-06 owner's name, tag, and profile link", async ({
-  page,
-  baseURL,
-}) => {
-  await stubOutsideSites(page, baseURL ?? "http://localhost:8787");
+test("UC-06 owner's name, tag, and profile link", async ({ page }) => {
+  await stubOutsideSites(page);
   await page.goto("/");
 
   const name = page.getByText(ownerMark.name, { exact: true }).filter({ visible: true });

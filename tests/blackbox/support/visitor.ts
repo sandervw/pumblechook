@@ -1,7 +1,23 @@
-import { expect, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+
+/** The page title a visitor sees in the tab. */
+export const PAGE_TITLE = "Pumblechook";
+
+/** The desktop window most specs use. */
+export const DESKTOP_WINDOW = { width: 1280, height: 800 };
+
+/** Empty water between two arms, as shares of the picture. */
+export const EMPTY_WATER = [0.37, 0.78, 0.38, 0.79];
+
+/** Writes an address the way the browser shows it. */
+export function normalise(address: string): string {
+  return new URL(address).href;
+}
 
 /** Answers every outside request with a stub page. */
-export async function stubOutsideSites(page: Page, siteAddress: string) {
+export async function stubOutsideSites(page: Page) {
+  const siteAddress = test.info().project.use.baseURL;
+  if (!siteAddress) throw new Error("the Playwright project sets no baseURL");
   const siteHost = new URL(siteAddress).host;
   await page.context().route(
     (address) => address.host !== siteHost,
@@ -27,7 +43,7 @@ export async function followAndReturn(
 ) {
   const sceneAddress = page.url();
   await link.click();
-  await expect(page).toHaveURL(new URL(address).href);
+  await expect(page).toHaveURL(normalise(address));
   await page.goBack();
   await expect(page).toHaveURL(sceneAddress);
 }

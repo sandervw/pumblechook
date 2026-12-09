@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { pictureArea } from "./support/visitor";
+import { HOME } from "./support/home";
+import { PAGE_TITLE, pictureArea } from "./support/visitor";
 
-const HOME = "https://pumblechook.com/";
 const OTHER_ADDRESSES = ["https://pumblechook.dev", "https://pumblechook.dev/anything", "https://www.pumblechook.com"];
 
 for (const address of OTHER_ADDRESSES) {
@@ -9,7 +9,7 @@ for (const address of OTHER_ADDRESSES) {
     await page.goto(address);
 
     await expect(page).toHaveURL(HOME);
-    await expect(page).toHaveTitle("Pumblechook");
+    await expect(page).toHaveTitle(PAGE_TITLE);
     await pictureArea(page);
   });
 }

@@ -1,4 +1,5 @@
 import { defineConfig } from "@playwright/test";
+import { HOME } from "./tests/blackbox/support/home";
 
 const LOCAL_ADDRESS = "http://localhost:8787";
 const LIVE_SPECS = "**/*.live.spec.ts";
@@ -10,7 +11,7 @@ export default defineConfig({
   reporter: "list",
   projects: [
     { name: "local", testIgnore: LIVE_SPECS, use: { baseURL: LOCAL_ADDRESS } },
-    { name: "live", testMatch: LIVE_SPECS, use: { baseURL: "https://pumblechook.com" } },
+    { name: "live", testMatch: LIVE_SPECS, use: { baseURL: HOME } },
   ],
   webServer: {
     command: "npm run preview",

@@ -4,11 +4,8 @@ import { followAndReturn, linkTo, stubOutsideSites } from "./support/visitor";
 
 test.use({ javaScriptEnabled: false });
 
-test("UC-14 with scripts off everything reads and links open", async ({
-  page,
-  baseURL,
-}) => {
-  await stubOutsideSites(page, baseURL ?? "http://localhost:8787");
+test("UC-14 with scripts off everything reads and links open", async ({ page }) => {
+  await stubOutsideSites(page);
   await page.goto("/");
 
   await expect(page.getByText(ownerMark.name, { exact: true }).filter({ visible: true })).toBeVisible();

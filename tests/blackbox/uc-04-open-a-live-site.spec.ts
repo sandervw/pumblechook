@@ -3,11 +3,8 @@ import { projects } from "./support/content";
 import { followAndReturn, reachArm, stubOutsideSites } from "./support/visitor";
 
 for (const project of projects) {
-  test(`UC-04 ${project.name} name opens its live site`, async ({
-    page,
-    baseURL,
-  }) => {
-    await stubOutsideSites(page, baseURL ?? "http://localhost:8787");
+  test(`UC-04 ${project.name} name opens its live site`, async ({ page }) => {
+    await stubOutsideSites(page);
     await page.goto("/");
     const nameLink = page.getByRole("link", { name: project.name, exact: true });
 

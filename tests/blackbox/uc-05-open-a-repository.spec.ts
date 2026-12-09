@@ -5,11 +5,8 @@ import { followAndReturn, linkTo, reachArm, stubOutsideSites } from "./support/v
 const publicProjects = projects.filter((project) => project.repositoryLink);
 
 for (const project of publicProjects) {
-  test(`UC-05 ${project.name} offers its repository link`, async ({
-    page,
-    baseURL,
-  }) => {
-    await stubOutsideSites(page, baseURL ?? "http://localhost:8787");
+  test(`UC-05 ${project.name} offers its repository link`, async ({ page }) => {
+    await stubOutsideSites(page);
     await page.goto("/");
     const address = project.repositoryLink ?? "";
     const codeLink = linkTo(page, address);
