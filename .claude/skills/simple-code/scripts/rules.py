@@ -24,18 +24,15 @@ SMALL_WORDS = {
     "a", "an", "as", "at", "be", "by", "do", "go", "if", "in", "is",
     "it", "me", "my", "no", "of", "on", "or", "so", "to", "up", "we",
 }
-CORE_FOLDER_NAMES = {"core"}
+CORE_FOLDER_NAMES = {SHARED_SETTINGS["coreFolder"]}
 CORE_FORBIDDEN_IMPORTS = {
     "sqlite3", "requests", "httpx", "urllib", "socket", "subprocess",
     "shutil", "pyodbc", "psycopg2", "sqlalchemy", "boto3", "random",
 }
 CORE_FORBIDDEN_CALLS = {"open", "print", "input"}
 CORE_FORBIDDEN_METHODS = {"now", "today", "utcnow"}
-SKIPPED_FOLDERS = {
-    ".git", ".venv", "venv", "node_modules", "__pycache__", "dist",
-    "build", "target", "coverage", "playwright-report", "test-results",
-    "vendor", "worktrees", ".astro", ".wrangler",
-}
+SKIPPED_FOLDERS = set(SHARED_SETTINGS["skippedFolders"])
+DECLARATION_SUFFIX = f".{SHARED_SETTINGS['declarationSuffix']}"
 OTHER_CODE_SUFFIXES = {
     ".c", ".h", ".cc", ".cpp", ".hpp", ".rs", ".go", ".java", ".kt",
     ".cs", ".swift", ".rb", ".lua", ".sh", ".sql", ".zig", ".dart",
@@ -76,13 +73,13 @@ def check_file_length(path: str, text: str) -> list[Finding]:
     return [Finding(path, 1, "file-length", message, Severity.WARN)]
 
 
-def check_comment_words(path: str, line: int, comment: str) -> list[Finding]:
+def check_comment_words(path: str, line: int, comment: str, kind: str = "comment") -> list[Finding]:
     """Fail one comment's text when it runs past the word limit."""
     word_count = len(comment.split())
     if word_count <= MAX_COMMENT_WORDS:
         return []
-    message = f"comment has {word_count} words; limit is {MAX_COMMENT_WORDS}"
-    return [Finding(path, line, "comment-length", message, Severity.FAIL)]
+    message = f"{kind} has {word_count} words; limit is {MAX_COMMENT_WORDS}"
+    return [Finding(path, line, f"{kind}-length", message, Severity.FAIL)]
 
 
 def is_core(path: str) -> bool:
@@ -108,10 +105,8 @@ def check_docstring_length(path: str, tree: ast.Module) -> list[Finding]:
         if not isinstance(node, documented):
             continue
         docstring = ast.get_docstring(node)
-        if docstring and len(docstring.split()) > MAX_COMMENT_WORDS:
-            line = node.body[0].lineno
-            message = f"docstring has {len(docstring.split())} words; limit is {MAX_COMMENT_WORDS}"
-            findings.append(Finding(path, line, "docstring-length", message, Severity.FAIL))
+        if docstring:
+            findings += check_comment_words(path, node.body[0].lineno, docstring, "docstring")
     return findings
 
 

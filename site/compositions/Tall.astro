@@ -7,7 +7,7 @@ import "../scene/scene.css";
 import Creature from "./Creature.astro";
 import Frame from "./Frame.astro";
 import { loadMeasure } from "./measure.ts";
-import { paintsOf } from "./paint.ts";
+import { idsOf, paintsOf } from "./paint.ts";
 import Rows from "./Rows.astro";
 import Swarm from "./Swarm.astro";
 import Tattoos from "./Tattoos.astro";
@@ -20,6 +20,7 @@ interface Props {
 
 // Phone fish are drawn larger than their art.
 const FISH_SIZE = 1.3;
+const id = idsOf(TALL.id);
 const paint = paintsOf(TALL.id);
 
 const { ownerMark, projects } = Astro.props.portfolio;
@@ -43,7 +44,7 @@ const LINK_REACH = `#${TALL.id} a text { pointer-events: bounding-box; }`;
   </g>
 
   <g class="words owner" transform={TALL.rib.place}>
-    <Rows blocks={ownerBlocks} lineId={`${TALL.id}-rib-line`} line={ribLine} />
+    <Rows blocks={ownerBlocks} lineId={id("rib-line")} line={ribLine} />
   </g>
 
   <Creature prefix={TALL.id} arms={TALL.arms} words={words} body={TALL.body} eyes={TALL.eyes} />

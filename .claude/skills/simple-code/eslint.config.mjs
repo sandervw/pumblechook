@@ -4,8 +4,11 @@ import astro from "eslint-plugin-astro";
 import typescriptEslint from "typescript-eslint";
 import sharedSettings from "./rules.json" with { type: "json" };
 
-const { bannedWords, minimumNameLength, allowedShortNames, exemptNames, typescriptSuffixes } = sharedSettings;
-const TYPESCRIPT_FILES = `**/*.{${typescriptSuffixes.join(",")}}`;
+const { bannedWords, minimumNameLength, allowedShortNames, exemptNames } = sharedSettings;
+const { typescriptSuffixes, astroSuffixes, declarationSuffix, coreFolder, skippedFolders } = sharedSettings;
+/** Return one glob per suffix, so a lone suffix still matches. */
+const filesEnding = (suffixes, folder = "**") => suffixes.map((suffix) => `${folder}/*.${suffix}`);
+const IGNORED = [...skippedFolders.map((folder) => `**/${folder}/**`), `**/*.${declarationSuffix}`];
 const BOOLEAN_FLAG_MESSAGE = "Boolean flag parameter (2, 5); split the function or use an enum.";
 const CLOCK_MESSAGE = "Core code reads the clock (1); pass the time in.";
 
@@ -59,11 +62,11 @@ const SIMPLE_RULES = {
 
 /** Simple-code lint rules for TypeScript and Astro. */
 export default defineConfig(
-  { ignores: ["**/node_modules/**", "**/dist/**", "**/build/**", "**/*.d.ts"] },
+  { ignores: IGNORED },
   // Parses frontmatter and splits each script into its own file.
   ...astro.configs["flat/base"],
   {
-    files: [TYPESCRIPT_FILES],
+    files: filesEnding(typescriptSuffixes),
     languageOptions: {
       parser: typescriptEslint.parser,
       parserOptions: { ecmaFeatures: { jsx: true } },
@@ -72,12 +75,12 @@ export default defineConfig(
     rules: SIMPLE_RULES,
   },
   {
-    files: ["**/*.astro"],
+    files: filesEnding(astroSuffixes),
     plugins: { "@typescript-eslint": typescriptEslint.plugin },
     rules: SIMPLE_RULES,
   },
   {
-    files: [`**/core/${TYPESCRIPT_FILES}`],
+    files: filesEnding(typescriptSuffixes, `**/${coreFolder}/**`),
     rules: {
       "no-restricted-globals": [
         "error",

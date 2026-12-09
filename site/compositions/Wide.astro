@@ -9,7 +9,7 @@ import "../scene/scene.css";
 import Creature from "./Creature.astro";
 import Frame from "./Frame.astro";
 import { loadMeasure } from "./measure.ts";
-import { paintsOf } from "./paint.ts";
+import { idsOf, paintsOf } from "./paint.ts";
 import Rows from "./Rows.astro";
 import Swarm from "./Swarm.astro";
 import Tattoos from "./Tattoos.astro";
@@ -22,6 +22,7 @@ interface Props {
 
 // Text stops short of an arm's narrow tip.
 const TEXT_REACH = 0.9;
+const id = idsOf(WIDE.id);
 const paint = paintsOf(WIDE.id);
 
 const { ownerMark, projects } = Astro.props.portfolio;
@@ -46,7 +47,7 @@ const ownerBlocks = layOutOwner(ownerMark, WIDE.rib, measure);
   </g>
 
   <g class="words owner" transform="translate(0 -11)">
-    <Rows blocks={ownerBlocks} lineId={`${WIDE.id}-rib-line`} line={ribLine} />
+    <Rows blocks={ownerBlocks} lineId={id("rib-line")} line={ribLine} />
   </g>
 
   <Creature prefix={WIDE.id} arms={WIDE.arms} words={words} body={WIDE.body} eyes={WIDE.eyes} />

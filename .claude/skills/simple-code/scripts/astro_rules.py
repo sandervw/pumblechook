@@ -2,10 +2,10 @@
 
 import re
 
-from rules import Finding, Severity, check_comment_words, check_file_length, is_core
+from rules import SHARED_SETTINGS, Finding, Severity, check_comment_words, check_file_length, is_core
 from typescript_rules import check_comment_length, check_jsdoc_presence, line_at
 
-ASTRO_SUFFIXES = {".astro"}
+ASTRO_SUFFIXES = {f".{suffix}" for suffix in SHARED_SETTINGS["astroSuffixes"]}
 FRONTMATTER_PATTERN = re.compile(r"\A---\r?\n(.*?)^---[ \t]*$", re.DOTALL | re.MULTILINE)
 EMBEDDED_PATTERN = re.compile(r"<(script|style)\b[^>]*>(.*?)</\1>", re.DOTALL)
 MARKUP_COMMENT_PATTERN = re.compile(r"<!--(.*?)-->", re.DOTALL)

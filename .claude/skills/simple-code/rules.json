@@ -1,5 +1,13 @@
 {
   "typescriptSuffixes": ["ts", "tsx", "mts", "cts", "js", "jsx", "mjs", "cjs"],
+  "astroSuffixes": ["astro"],
+  "declarationSuffix": "d.ts",
+  "coreFolder": "core",
+  "skippedFolders": [
+    ".git", ".venv", "venv", "node_modules", "__pycache__", "dist",
+    "build", "target", "coverage", "playwright-report", "test-results",
+    "vendor", "worktrees", ".astro", ".wrangler"
+  ],
   "minimumNameLength": 3,
   "allowedShortNames": ["id", "url", "api"],
   "exemptNames": ["self", "_"],
