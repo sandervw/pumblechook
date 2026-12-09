@@ -17,7 +17,7 @@ CHECKER_FOLDER = Path(__file__).resolve().parent.parent / "skills" / "simple-cod
 
 def review_rules() -> tuple[tuple[str, ...], tuple[str, ...]]:
     """Return the code suffixes and the security paths."""
-    sys.path.insert(0, str(CHECKER_FOLDER))
+    sys.path.append(str(CHECKER_FOLDER))
     from check_code import CODE_SUFFIXES
     from project import project_settings
 

@@ -43,8 +43,7 @@ const LINK_REACH = `#${TALL.id} a text { pointer-events: bounding-box; }`;
   </g>
 
   <g class="words owner" transform={TALL.rib.place}>
-    <path id={`${TALL.id}-rib-line`} d={ribLine} fill="none"></path>
-    <Rows blocks={ownerBlocks} lineId={`${TALL.id}-rib-line`} />
+    <Rows blocks={ownerBlocks} lineId={`${TALL.id}-rib-line`} line={ribLine} />
   </g>
 
   <Creature prefix={TALL.id} arms={TALL.arms} words={words} body={TALL.body} eyes={TALL.eyes} />

@@ -3,6 +3,7 @@
     "securityPaths": [
       ".github/",
       ".claude/hooks/",
+      ".claude/skills/simple-code/",
       ".claude/settings.json",
       ".claude/project.json",
       "wrangler.jsonc",

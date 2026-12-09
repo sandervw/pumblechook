@@ -3,14 +3,17 @@ import type { Block } from "./rows.ts";
 
 interface Props {
   blocks: readonly Block[];
+  /** The id and path of the line the rows follow. */
   lineId: string;
+  line: string;
 }
 
-const { blocks, lineId } = Astro.props;
+const { blocks, lineId, line } = Astro.props;
 // Every row but the last ends in a space.
 const closing = (block: Block, rowIndex: number) => (rowIndex < block.rows.length - 1 ? " " : "");
 ---
 
+<path id={lineId} d={line} fill="none"></path>
 {
   blocks.map((block) => {
     const text = (

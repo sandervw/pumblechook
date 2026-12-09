@@ -66,8 +66,7 @@ const lids = eyes.map((eye) => lidPath(eye, LID_REST));
   {
     arms.map((arm) => (
       <g role="listitem" data-arm={arm.armIndex}>
-        <path id={`${prefix}-arm-${arm.armIndex}-line`} d={arm.line} fill="none" />
-        <Rows blocks={arm.blocks} lineId={`${prefix}-arm-${arm.armIndex}-line`} />
+        <Rows blocks={arm.blocks} lineId={`${prefix}-arm-${arm.armIndex}-line`} line={arm.line} />
       </g>
     ))
   }

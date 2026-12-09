@@ -46,8 +46,7 @@ const ownerBlocks = layOutOwner(ownerMark, WIDE.rib, measure);
   </g>
 
   <g class="words owner" transform="translate(0 -11)">
-    <path id={`${WIDE.id}-rib-line`} d={ribLine} fill="none"></path>
-    <Rows blocks={ownerBlocks} lineId={`${WIDE.id}-rib-line`} />
+    <Rows blocks={ownerBlocks} lineId={`${WIDE.id}-rib-line`} line={ribLine} />
   </g>
 
   <Creature prefix={WIDE.id} arms={WIDE.arms} words={words} body={WIDE.body} eyes={WIDE.eyes} />

@@ -12,7 +12,7 @@ A functional core with adapter shells.
 
 | Upstream | Downstream | What crosses |
 |---|---|---|
-| Portfolio | `site/` | `parsePortfolio`, `listLinks`, and the `Portfolio`, `Project`, `OwnerMark`, and `BrokenRule` types, from `core/portfolio/index.ts` |
+| Portfolio | `site/` and `tests/` | `parsePortfolio`, `listLinks`, and the `Portfolio`, `Project`, `OwnerMark`, and `BrokenRule` types, from `core/portfolio/index.ts` |
 
 A shell calls contexts in turn and passes plain values; it makes no rule of its own. A new arrow or a new context changes this section.
 
@@ -75,7 +75,7 @@ tests/integration/     link checks
 
 - No accounts, forms, visitor input, or secrets. Workers Builds holds its deploy token inside Cloudflare.
 - Previews are public.
-- Security review covers `wrangler.jsonc`, `public/_headers`, `.github/`, and the `.claude/` hooks, settings, and `project.json`.
+- Security review covers the `securityPaths` in `.claude/project.json`.
 - Fonts and art are self-hosted. The only third-party script is the analytics beacon.
 
 ## 8. Risks
