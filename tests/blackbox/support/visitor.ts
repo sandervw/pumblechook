@@ -3,9 +3,6 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 /** The page title a visitor sees in the tab. */
 export const PAGE_TITLE = "Pumblechook";
 
-/** The site's home address. */
-export const HOME = "https://pumblechook.com/";
-
 /** The desktop window most specs use. */
 export const DESKTOP_WINDOW = { width: 1280, height: 800 };
 

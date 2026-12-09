@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { HOME } from "./support/visitor";
+import { HOME } from "./support/home";
 
 test("UC-17 robots.txt lets every crawler in and names the sitemap", async ({ request }) => {
   const response = await request.get("/robots.txt");

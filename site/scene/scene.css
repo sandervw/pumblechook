@@ -12,7 +12,7 @@ body {
   place-items: center;
 }
 
-/* The page hides one composition by the screen's shape. */
+/* Each composition is a block; index.astro hides one by shape. */
 .scene {
   display: block;
 }

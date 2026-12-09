@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { HOME, PAGE_TITLE, pictureArea } from "./support/visitor";
+import { HOME } from "./support/home";
+import { PAGE_TITLE, pictureArea } from "./support/visitor";
 
 const OTHER_ADDRESSES = ["https://pumblechook.dev", "https://pumblechook.dev/anything", "https://www.pumblechook.com"];
 
