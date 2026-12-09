@@ -3,11 +3,12 @@
 # The retry with the same document set passes, so trimming never loops.
 
 import json
-import os
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+from project import project_root
 
 COMMIT_COMMAND = re.compile(r"(?:^|[;&|(\n])\s*git\s+(?:-C\s+\S+\s+)?commit\b")
 REMINDER = """**STOP.** Before this commit, reread these docs:
@@ -51,7 +52,7 @@ def main() -> None:
     command = json.load(sys.stdin)["tool_input"]["command"]
     if not COMMIT_COMMAND.search(command):
         return
-    root = Path(os.environ.get("CLAUDE_PROJECT_DIR", "."))
+    root = project_root()
     documents = changed_documents(root)
     if not documents:
         return

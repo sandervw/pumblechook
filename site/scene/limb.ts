@@ -29,9 +29,14 @@ export interface Wriggle {
 /** A limb at rest. */
 export const STILL: Wriggle = { strength: 0, phase: 0 };
 
+/** Return an arm's wriggle at one phase of its cycle. */
+export function armWriggle(phase: number): Wriggle {
+  return { strength: 1, phase };
+}
+
 /** Return the wriggle an arm starts with. */
 export function firstWriggle(armIndex: number): Wriggle {
-  return { strength: 1, phase: armIndex * PHASE_GAP };
+  return armWriggle(armIndex * PHASE_GAP);
 }
 
 /** Return the heading of the centre line at one step. */

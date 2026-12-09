@@ -63,7 +63,7 @@ function checkLink(link: string): BrokenRule[] {
 }
 
 /** List every link the portfolio carries, in page order. */
-function listLinks(portfolio: Portfolio): string[] {
+export function listLinks(portfolio: Portfolio): string[] {
   const projectLinks = portfolio.projects.flatMap((project) =>
     project.repositoryLink === undefined ? [project.liveSiteLink] : [project.liveSiteLink, project.repositoryLink],
   );

@@ -1,12 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { projects } from "./support/content";
-import { partOf, pictureArea } from "./support/visitor";
+import { DESKTOP_WINDOW, EMPTY_WATER, partOf, pictureArea } from "./support/visitor";
 
-// Empty water between two arms, as shares of the picture.
-const EMPTY_WATER = [0.37, 0.78, 0.38, 0.79];
 const REACHED_ARM = 2;
 
-test.use({ viewport: { width: 1280, height: 800 } });
+test.use({ viewport: DESKTOP_WINDOW });
 
 test("UC-09 an arm rests under the pointer and wriggles after", async ({ page }) => {
   test.slow();

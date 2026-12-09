@@ -46,6 +46,16 @@ function wrapWords(sentence: string, widthOf: (text: string) => number, room: nu
   return rows;
 }
 
+/** Return one row along the line, its baseline dropped for its size. */
+function lineRow(text: string, start: number, size: number): Row {
+  return { text, start, drop: size * BASELINE_DROP };
+}
+
+/** Return a project's code link: the code word, labelled with the name. */
+function codeLink(project: Project, size: number, row: Row): Block {
+  return { kind: "code", size, url: project.repositoryLink, label: `${project.name} ${CODE_WORD}`, rows: [row] };
+}
+
 /** Stack rows of small text around the centre line. */
 function stack(texts: readonly string[], start: number, size: number): Row[] {
   return texts.map((text, rowIndex) => ({
@@ -65,7 +75,7 @@ export function layOutProject(project: Project, lettering: Lettering, room: numb
     kind: "name",
     size: nameSize,
     url: project.liveSiteLink,
-    rows: [{ text: project.name, start: textStart, drop: nameSize * BASELINE_DROP }],
+    rows: [lineRow(project.name, textStart, nameSize)],
   };
   if (!project.repositoryLink) {
     return [name, { kind: "plain", size: textSize, rows: stack(texts, loglineStart, textSize) }];
@@ -75,13 +85,7 @@ export function layOutProject(project: Project, lettering: Lettering, room: numb
   const rows = stack(texts, loglineStart, textSize);
   const lastRow = rows[rows.length - 1];
   const codeStart = lastRow.start + measure(lastRow.text, "sentence", textSize);
-  const code: Block = {
-    kind: "code",
-    size: textSize,
-    url: project.repositoryLink,
-    label: `${project.name} ${CODE_WORD}`,
-    rows: [{ text: CODE_WORD, start: codeStart, drop: lastRow.drop }],
-  };
+  const code = codeLink(project, textSize, { text: CODE_WORD, start: codeStart, drop: lastRow.drop });
   return [name, { kind: "plain", size: textSize, rows }, code];
 }
 
@@ -99,13 +103,12 @@ function nameOver(name: string, under: string, lettering: Lettering, measure: Me
 export function layOutTitle(project: Project, lettering: Lettering, measure: Measure): Block[] {
   const { nameSize, textSize, textStart } = lettering;
   if (!project.repositoryLink) {
-    const row = { text: project.name, start: textStart, drop: nameSize * BASELINE_DROP };
-    return [{ kind: "name", size: nameSize, url: project.liveSiteLink, rows: [row] }];
+    return [{ kind: "name", size: nameSize, url: project.liveSiteLink, rows: [lineRow(project.name, textStart, nameSize)] }];
   }
   const [nameRow, codeRow] = nameOver(project.name, CODE_WORD, lettering, measure);
   return [
     { kind: "name", size: nameSize, url: project.liveSiteLink, rows: [nameRow] },
-    { kind: "code", size: textSize, url: project.repositoryLink, label: `${project.name} ${CODE_WORD}`, rows: [codeRow] },
+    codeLink(project, textSize, codeRow),
   ];
 }
 
@@ -123,7 +126,8 @@ export function layOutOwner(ownerMark: OwnerMark, lettering: Lettering, measure:
   const { nameSize, textSize, textStart } = lettering;
   const tagStart = textStart + measure(ownerMark.name, "name", nameSize) + GAP_AFTER_NAME;
   return [
-    { kind: "name", size: nameSize, rows: [{ text: ownerMark.name, start: textStart, drop: nameSize * BASELINE_DROP }] },
-    { kind: "tag", size: textSize, rows: [{ text: ownerMark.tag, start: tagStart, drop: nameSize * BASELINE_DROP }] },
+    { kind: "name", size: nameSize, rows: [lineRow(ownerMark.name, textStart, nameSize)] },
+    // The tag shares the name's baseline.
+    { kind: "tag", size: textSize, rows: [lineRow(ownerMark.tag, tagStart, nameSize)] },
   ];
 }

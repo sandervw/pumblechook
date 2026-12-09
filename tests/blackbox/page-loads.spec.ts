@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { PAGE_TITLE } from "./support/visitor";
 
 test("the page loads", async ({ page }) => {
   const response = await page.goto("/");
 
   expect(response?.status()).toBe(200);
-  await expect(page).toHaveTitle("Pumblechook");
+  await expect(page).toHaveTitle(PAGE_TITLE);
 });
 
 test("the browser keeps the art, scripts, and fonts for a week", async ({ page }) => {

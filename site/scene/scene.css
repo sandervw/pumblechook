@@ -1,32 +1,5 @@
 /* The scene's page, its lettering, and its slow motion. */
 
-/* Two fonts under the SIL Open Font License; Yellowtail under Apache. */
-@font-face {
-  font-family: "Grenze Gotisch";
-  font-display: block;
-  src: url("/fonts/grenze-gotisch-latin-600-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "IM Fell DW Pica";
-  font-style: normal;
-  font-display: block;
-  src: url("/fonts/im-fell-dw-pica-latin-400-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "IM Fell DW Pica";
-  font-style: italic;
-  font-display: block;
-  src: url("/fonts/im-fell-dw-pica-latin-400-italic.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Yellowtail";
-  font-display: block;
-  src: url("/fonts/yellowtail-latin-400-normal.woff2") format("woff2");
-}
-
 html,
 body {
   margin: 0;
@@ -39,36 +12,18 @@ body {
   place-items: center;
 }
 
-#wide {
+/* The page hides one composition by the screen's shape. */
+.scene {
   display: block;
-  width: min(100vw, 100vh * 16 / 9);
-  aspect-ratio: 16 / 9;
-}
-
-/* Phones and other tall screens get the tall composition. */
-#tall {
-  display: none;
-  width: min(100vw, 100svh * 390 / 844);
-  aspect-ratio: 390 / 844;
-}
-
-@media (max-aspect-ratio: 9 / 10) {
-  #wide {
-    display: none;
-  }
-
-  #tall {
-    display: block;
-  }
 }
 
 .words text {
-  font-family: "IM Fell DW Pica", Georgia, serif;
+  font-family: var(--font-sentence), Georgia, serif;
   fill: #f7e8c4;
 }
 
 .words .name {
-  font-family: "Grenze Gotisch", serif;
+  font-family: var(--font-name), serif;
 }
 
 .owner text {
@@ -80,21 +35,33 @@ body {
   font-style: italic;
 }
 
-.words a {
+/* A reached link glows gold, whatever its ink. */
+.scene {
+  --link-glow: #ffd34a;
+}
+
+.words a,
+.tattoos a {
   cursor: pointer;
 }
 
 .words a .name,
-.words .link,
-.words .code {
+.words .code,
+.tattoos a .script {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }
 
+/* Keyboard focus draws no box; the lettering lights instead. */
+.words a:focus-visible,
+.tattoos a:focus-visible {
+  outline: none;
+}
+
 .words a:hover text,
 .words a:focus text {
-  fill: #ffd34a;
+  fill: var(--link-glow);
 }
 
 .owner a:hover text,
@@ -103,10 +70,6 @@ body {
 }
 
 /* Keyboard focus lights a link like the creature's eye. */
-.words a:focus-visible {
-  outline: none;
-}
-
 .words a:focus-visible text {
   stroke: rgb(255 138 42 / 0.5);
   stroke-width: 0.24em;
@@ -114,12 +77,11 @@ body {
   paint-order: stroke;
 }
 
-/* On a phone, a finger can take a link's whole box. */
-#tall a text {
-  pointer-events: bounding-box;
+/* Tattoos: faded blue-black ink, apart from the lettering. */
+.tattoos {
+  --ink: #1b2f3a;
 }
 
-/* Tattoos: faded blue-black ink, apart from the lettering. */
 .tattoos > g,
 .tattoos a {
   mix-blend-mode: multiply;
@@ -132,17 +94,17 @@ body {
 }
 
 .tattoos .script {
-  font-family: "Yellowtail", cursive;
-  fill: #1b2f3a;
+  font-family: var(--font-script), cursive;
+  fill: var(--ink);
 }
 
 .tattoos .ink {
-  fill: #1b2f3a;
+  fill: var(--ink);
 }
 
 .tattoos .line {
   fill: none;
-  stroke: #1b2f3a;
+  stroke: var(--ink);
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -160,16 +122,6 @@ body {
   fill: #c0532a;
 }
 
-.tattoos a {
-  cursor: pointer;
-}
-
-.tattoos a .script {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-}
-
 /* A reached link glows like the project names. */
 .tattoos a:hover,
 .tattoos a:focus {
@@ -179,11 +131,7 @@ body {
 
 .tattoos a:hover .script,
 .tattoos a:focus .script {
-  fill: #ffd34a;
-}
-
-.tattoos a:focus-visible {
-  outline: none;
+  fill: var(--link-glow);
 }
 
 .tattoos a:focus-visible .script {

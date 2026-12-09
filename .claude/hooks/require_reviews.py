@@ -1,30 +1,31 @@
 """Block `gh pr merge` until review verdicts cover the PR's head commit."""
 
 # Verdicts are PR comments the CTO posts after a reviewer passes.
-# Paths and suffixes come from the reviews block of .claude/project.json.
-# Fails closed: any error blocks the call with exit code 2.
+# Code suffixes come from the simple-code checker.
+# Security paths come from the reviews block of .claude/project.json.
+# Fails closed: any error, imports included, blocks with exit code 2.
 
 import json
-import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 MERGE_COMMAND = re.compile(r"\bgh\s+pr\s+merge\b(?P<rest>[^;&|]*)")
+CHECKER_FOLDER = Path(__file__).resolve().parent.parent / "skills" / "simple-code" / "scripts"
 
 
-def review_settings() -> dict:
-    """Read the reviews block from the project config."""
-    root = Path(os.environ.get("CLAUDE_PROJECT_DIR", "."))
-    config = json.loads((root / ".claude" / "project.json").read_text(encoding="utf-8"))
-    return config["reviews"]
+def review_rules() -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Return the code suffixes and the security paths."""
+    sys.path.insert(0, str(CHECKER_FOLDER))
+    from check_code import CODE_SUFFIXES
+    from project import project_settings
+
+    return tuple(CODE_SUFFIXES), tuple(project_settings("reviews")["securityPaths"])
 
 
-def required_reviews(paths: list[str], settings: dict) -> list[str]:
+def required_reviews(paths: list[str], code_suffixes: tuple[str, ...], security_paths: tuple[str, ...]) -> list[str]:
     """Name the reviews a PR with these changed paths needs."""
-    code_suffixes = tuple(settings["codeSuffixes"])
-    security_paths = tuple(settings["securityPaths"])
     reviews = []
     if any(path.endswith(code_suffixes) for path in paths):
         reviews.extend(["Simplicity", "Architecture"])
@@ -33,14 +34,14 @@ def required_reviews(paths: list[str], settings: dict) -> list[str]:
     return reviews
 
 
-def missing_reviews(required: list[str], comments: list[str], head: str) -> list[str]:
+def verdict(review: str, short_head: str) -> str:
+    """Write the comment that records a passed review."""
+    return f"{review} review: PASS ({short_head})"
+
+
+def missing_reviews(required: list[str], comments: list[str], short_head: str) -> list[str]:
     """List required reviews with no PASS comment for this head commit."""
-    short_head = head[:7]
-    return [
-        review
-        for review in required
-        if not any(f"{review} review: PASS ({short_head})" in comment for comment in comments)
-    ]
+    return [review for review in required if not any(verdict(review, short_head) in comment for comment in comments)]
 
 
 def target_in(rest: str) -> str | None:
@@ -62,16 +63,16 @@ def merge_problem(command: str) -> str | None:
     view = ["gh", "pr", "view"] if target is None else ["gh", "pr", "view", target]
     details = json.loads(github([*view, "--json", "number,headRefOid,files,comments"]))
     number = details["number"]
-    head = details["headRefOid"]
+    short_head = details["headRefOid"][:7]
     paths = [file["path"] for file in details["files"]]
     comments = [comment["body"] for comment in details["comments"]]
-    missing = missing_reviews(required_reviews(paths, review_settings()), comments, head)
+    missing = missing_reviews(required_reviews(paths, *review_rules()), comments, short_head)
     if not missing:
         return None
     names = " and ".join(f"{review.lower()}-reviewer" for review in missing)
-    verdicts = ", ".join(f'"{review} review: PASS ({head[:7]})"' for review in missing)
+    verdicts = ", ".join(f'"{verdict(review, short_head)}"' for review in missing)
     return (
-        f"Merge blocked: PR #{number} needs {names} on commit {head[:7]}. "
+        f"Merge blocked: PR #{number} needs {names} on commit {short_head}. "
         f"Run each, fix every FAIL, then post {verdicts} with gh pr comment {number}."
     )
 
@@ -80,7 +81,7 @@ def main() -> None:
     """Read the Bash call from stdin and block it when needed."""
     try:
         problem = merge_problem(json.load(sys.stdin)["tool_input"]["command"])
-    except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as error:
+    except Exception as error:  # noqa: BLE001 - fail closed on any surprise
         problem = f"Merge gate error, call blocked: {error!r}"
     if problem is not None:
         print(problem, file=sys.stderr)

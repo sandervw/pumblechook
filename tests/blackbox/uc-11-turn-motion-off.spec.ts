@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { ownerMark, projects } from "./support/content";
-import { followAndReturn, linkTo, pictureArea, stubOutsideSites } from "./support/visitor";
+import { DESKTOP_WINDOW, followAndReturn, linkTo, pictureArea, stubOutsideSites } from "./support/visitor";
 
-test.use({ viewport: { width: 1280, height: 800 }, contextOptions: { reducedMotion: "reduce" } });
+test.use({ viewport: DESKTOP_WINDOW, contextOptions: { reducedMotion: "reduce" } });
 
-test("UC-11 with motion off nothing moves and all still reads", async ({ page, baseURL }) => {
+test("UC-11 with motion off nothing moves and all still reads", async ({ page }) => {
   test.slow();
-  await stubOutsideSites(page, baseURL ?? "http://localhost:8787");
+  await stubOutsideSites(page);
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
 

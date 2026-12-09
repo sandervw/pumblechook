@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from "@playwright/test";
 import { ownerMark, projects } from "./support/content";
-import { linkTo, pictureArea, stubOutsideSites } from "./support/visitor";
+import { linkTo, normalise, pictureArea, stubOutsideSites } from "./support/visitor";
 
 const PHONE = { width: 390, height: 844 };
 // Text smaller than this needs a pinch to read on a phone.
@@ -47,8 +47,8 @@ async function expectReadable(link: Locator) {
   expect(box.x + box.width).toBeLessThanOrEqual(PHONE.width);
 }
 
-test("UC-15 tapping a live site link opens it", async ({ page, baseURL }) => {
-  await stubOutsideSites(page, baseURL ?? "http://localhost:8787");
+test("UC-15 tapping a live site link opens it", async ({ page }) => {
+  await stubOutsideSites(page);
   await page.goto("/");
 
   const project = projects[2];
@@ -57,5 +57,5 @@ test("UC-15 tapping a live site link opens it", async ({ page, baseURL }) => {
   // A visitor taps once the lettering shows; arms never hold still.
   await page.evaluate(() => document.fonts.ready);
   await nameLink.tap({ force: true });
-  await expect(page).toHaveURL(new URL(project.liveSiteLink).href);
+  await expect(page).toHaveURL(normalise(project.liveSiteLink));
 });

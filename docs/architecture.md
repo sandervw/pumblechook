@@ -12,7 +12,7 @@ A functional core with adapter shells.
 
 | Upstream | Downstream | What crosses |
 |---|---|---|
-| Portfolio | `site/` | `parsePortfolio` and the `Portfolio`, `Project`, `OwnerMark`, and `BrokenRule` types, from `core/portfolio/index.ts` |
+| Portfolio | `site/` | `parsePortfolio`, `listLinks`, and the `Portfolio`, `Project`, `OwnerMark`, and `BrokenRule` types, from `core/portfolio/index.ts` |
 
 A shell calls contexts in turn and passes plain values; it makes no rule of its own. A new arrow or a new context changes this section.
 

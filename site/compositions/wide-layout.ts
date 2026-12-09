@@ -1,7 +1,7 @@
-// The signed-off wide layout, in a 960 by 540 frame.
+// The signed-off wide layout, for desktops.
 
 import type { Eye } from "../scene/eyes.ts";
-import type { Curve, Limb } from "../scene/limb.ts";
+import type { Curve, Limb, Point } from "../scene/limb.ts";
 import type { Water } from "../scene/swarm.ts";
 import type { Lettering } from "./rows.ts";
 
@@ -15,6 +15,12 @@ const ARMS: readonly (Limb & Lettering)[] = [
   { curve: [[173, 245], [330, 340], [560, 400]], rootWidth: 78, tipWidth: 26, nameSize: 15, textSize: 11, textStart: 88, tuck: ARM_TUCK },
   { curve: [[95, 277], [80, 500], [495, 496]], rootWidth: 118, tipWidth: 44, nameSize: 18, textSize: 12, textStart: 62, tuck: ARM_TUCK },
 ];
+
+/** The body's outline, and the box its paint fills. */
+const BODY = {
+  art: { x: -390, y: -530, width: 780, height: 530, transform: "translate(-115 -125) rotate(135)" },
+  paint: { x: -20, y: -20, width: 440, height: 420 },
+};
 
 /** The whale's rib: its art, and the curve its text follows. */
 const RIB: Lettering & { curve: Curve; art: { width: number; height: number; transform: string } } = {
@@ -49,5 +55,9 @@ const WATER: Water = {
   starts: [[744, 252], [815, 264], [761, 289], [803, 243], [736, 273], [826, 285], [753, 241], [797, 296]],
 };
 
+/** The frame, and where its glow is brightest. */
+const FRAME: Point = [960, 540];
+const GLOW = { centre: [150, 140] as Point, radius: 820 };
+
 /** Where the wide composition puts every piece. */
-export const WIDE = { arms: ARMS, rib: RIB, eyes: EYES, tattoos: TATTOOS, water: WATER };
+export const WIDE = { id: "wide", frame: FRAME, glow: GLOW, arms: ARMS, body: BODY, rib: RIB, eyes: EYES, tattoos: TATTOOS, water: WATER };

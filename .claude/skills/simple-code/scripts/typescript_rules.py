@@ -7,9 +7,9 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from rules import MAX_COMMENT_WORDS, Finding, Severity, check_file_length
+from rules import SHARED_SETTINGS, Finding, Severity, check_comment_words, check_file_length
 
-TYPESCRIPT_SUFFIXES = {".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"}
+TYPESCRIPT_SUFFIXES = {f".{suffix}" for suffix in SHARED_SETTINGS["typescriptSuffixes"]}
 ESLINT_CONFIG = Path(__file__).resolve().parent.parent / "eslint.config.mjs"
 QUOTES = {"'", '"', "`"}
 EXPORT_PATTERN = re.compile(
@@ -73,10 +73,7 @@ def check_comment_length(path: str, source: str) -> list[Finding]:
     """Fail any comment or JSDoc block longer than the word limit."""
     findings = []
     for line, text in find_comments(source):
-        word_count = len(text.replace("*", " ").split())
-        if word_count > MAX_COMMENT_WORDS:
-            message = f"comment has {word_count} words; limit is {MAX_COMMENT_WORDS}"
-            findings.append(Finding(path, line, "comment-length", message, Severity.FAIL))
+        findings += check_comment_words(path, line, text.replace("*", " "))
     return findings
 
 

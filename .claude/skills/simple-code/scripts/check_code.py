@@ -24,7 +24,8 @@ from rules import (
 from typescript_rules import TYPESCRIPT_SUFFIXES, check_typescript, run_eslint
 
 LINTED_SUFFIXES = TYPESCRIPT_SUFFIXES | ASTRO_SUFFIXES
-CHECKED_SUFFIXES = {".py", ".md"} | LINTED_SUFFIXES | OTHER_CODE_SUFFIXES
+CODE_SUFFIXES = {".py"} | LINTED_SUFFIXES | OTHER_CODE_SUFFIXES
+CHECKED_SUFFIXES = {".md"} | CODE_SUFFIXES
 
 
 def check_python(path: str, source: str) -> list[Finding]:
