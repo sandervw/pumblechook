@@ -8,7 +8,7 @@ These use cases run against a local build with a stand-in creature: the tester a
 
 **UC-20 Talk with the creature.** Steps: open the chat; type a line; send it. Expected: the visitor's line appears; the creature's reply appears beneath it, word for word as the stand-in sent it; every line stays inside the dark ink; the place to type is empty and holds the focus again.
 
-**UC-21 Read and send a draft.** Steps: open the chat; send lines until the stand-in offers a draft; read the note; choose "Send it". Expected: the note shows the draft's name, company, email address, and body, word for word; nothing is sent before "Send it" is chosen; afterwards exactly one draft has been sent, the same one, and the sent line from the content sheet can be read.
+**UC-21 Read and send a draft.** Steps: open the chat; send lines until the stand-in offers a draft; read the note; choose "Send it". Expected: the note shows the draft's name, company, email address, and body, word for word; nothing is sent before "Send it" is chosen; while the draft is on its way, "Change it" does nothing; afterwards exactly one draft has been sent, the same one, and the sent line from the content sheet can be read.
 
 **UC-22 Change a draft.** Steps: reach a note; choose "Change it"; type what to change; send it. Expected: the place to type takes the focus; the line goes to the creature; the next draft the stand-in offers replaces the first on the note; nothing has been sent.
 

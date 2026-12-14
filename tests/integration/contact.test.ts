@@ -159,6 +159,22 @@ test("a mail failure gets 503", async () => {
   assert.deepEqual(await response.json(), { error: "The letter cannot be sent" });
 });
 
+test("an IPv6 visitor is counted by 64-bit prefix", async () => {
+  stubOutbound("passes", () => completion({ words: "Hm.", draft: null }));
+  const keys: string[] = [];
+  const limiter = { limit: async ({ key }: { key: string }): Promise<{ success: boolean }> => ({ success: keys.push(key) > 0 }) };
+  const environment = { ...environmentWith("open", []), REPLY_LIMIT: limiter };
+  const addresses = ["2001:db8:1:2:aaaa::1", "2001:db8:1:2::9", "2001::1:2:3:4:5:6", "2001:db8::1", "203.0.113.7"];
+
+  for (const address of addresses) {
+    const request = post("/api/contact/reply", { turns: CHAT, token: "t" });
+    request.headers.set("CF-Connecting-IP", address);
+    await worker.fetch(request, environment);
+  }
+
+  assert.deepEqual(keys, ["2001:db8:1:2", "2001:db8:1:2", "2001:0:1:2", "2001:db8:0:0", "203.0.113.7"]);
+});
+
 test("a send mails the letter to the owner with the visitor as Reply-To", async () => {
   stubOutbound("passes", () => completion({ words: "unused", draft: null }));
   const sent: unknown[] = [];

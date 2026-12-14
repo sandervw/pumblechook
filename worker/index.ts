@@ -1,4 +1,17 @@
-import { type BrokenRule, checkChat, checkDraft, letterFrom, REFUSALS, REPLY_PATH, SEND_PATH, type Turn } from "../core/contact/index.ts";
+import {
+  type BrokenRule,
+  checkChat,
+  checkDraft,
+  letterFrom,
+  REFUSALS,
+  REPLY_PATH,
+  type ReplyRequest,
+  SEND_PATH,
+  type SendAnswer,
+  type SendRequest,
+  type Turn,
+  type Unchecked,
+} from "../core/contact/index.ts";
 import { askModel } from "./model.ts";
 import { checkBotToken, checkRateLimit, type RateLimit, readBody, Refusal, visitorAddress } from "./visitor.ts";
 
@@ -38,7 +51,7 @@ function refuseBrokenRules(brokenRules: readonly BrokenRule[]): never {
 async function replyRoute(request: Request, environment: Environment): Promise<Response> {
   const address = visitorAddress(request);
   await checkRateLimit(environment.REPLY_LIMIT, address);
-  const body = await readBody(request);
+  const body: Unchecked<ReplyRequest> = await readBody(request);
   await checkBotToken(body.token, environment.TURNSTILE_SECRET, address);
   const turns = checkChat(body.turns);
   if (breaksRules(turns)) {
@@ -56,7 +69,7 @@ async function replyRoute(request: Request, environment: Environment): Promise<R
 async function sendRoute(request: Request, environment: Environment): Promise<Response> {
   const address = visitorAddress(request);
   await checkRateLimit(environment.SEND_LIMIT, address);
-  const body = await readBody(request);
+  const body: Unchecked<SendRequest> = await readBody(request);
   await checkBotToken(body.token, environment.TURNSTILE_SECRET, address);
   const draft = checkDraft(body.draft);
   if (Array.isArray(draft)) {
@@ -70,7 +83,7 @@ async function sendRoute(request: Request, environment: Environment): Promise<Re
     console.error(`contact mail unavailable: ${code}`);
     throw new Refusal(REFUSALS.unavailable, "The letter cannot be sent");
   }
-  return answer(200, { sent: true });
+  return answer(200, { sent: true } satisfies SendAnswer);
 }
 
 /** Pick the route for a request, or none. */

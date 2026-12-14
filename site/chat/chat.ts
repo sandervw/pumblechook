@@ -197,8 +197,10 @@ export function runChat(scene: Element, botCheck: BotCheck): void {
       state.turns.push({ speaker: "creature", words: outcome.words, ...(outcome.draft ? { draft: outcome.draft } : {}) });
       say("creature", outcome.words);
       state.draft = outcome.draft;
+      enter(phaseAfter(outcome.draft));
+    } else {
+      openForm();
     }
-    enter(outcome.kind === "reply" ? phaseAfter(outcome.draft) : "form");
     focusPhase();
   }
 
@@ -225,6 +227,14 @@ export function runChat(scene: Element, botCheck: BotCheck): void {
       }
       place.value = draft[field];
     }
+  }
+
+  /** Show the form, holding the draft on show if there is one. */
+  function openForm(): void {
+    if (state.draft) {
+      fillForm(state.draft);
+    }
+    enter("form");
   }
 
   /** Send a draft; on failure, return to where the visitor was. */
@@ -258,10 +268,14 @@ export function runChat(scene: Element, botCheck: BotCheck): void {
     }
   });
   chat.changeNote.addEventListener("click", () => {
-    if (state.draft && chatIsFull(state.turns)) {
-      fillForm(state.draft);
+    if (state.phase !== "drafted") {
+      return;
     }
-    enter(chatIsFull(state.turns) ? "form" : "talking");
+    if (chatIsFull(state.turns)) {
+      openForm();
+    } else {
+      enter("talking");
+    }
     focusPhase();
   });
   chat.form.addEventListener("submit", (event) => {

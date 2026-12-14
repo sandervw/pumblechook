@@ -22,6 +22,7 @@ const SITEVERIFY_TIMEOUT_MILLISECONDS = 10_000;
 const TOKEN_CHARACTERS = 2048;
 // One home network holds a whole 64-bit IPv6 prefix.
 const PREFIX_GROUPS = 4;
+const ADDRESS_GROUPS = 8;
 
 /** Return the visitor's address, refusing a request without one. */
 export function visitorAddress(request: Request): string {
@@ -34,11 +35,12 @@ export function visitorAddress(request: Request): string {
 
 /** Return the key a visitor's requests are counted under. */
 function limitKey(address: string): string {
-  if (!address.includes(":")) {
+  if (!address.includes(":") || address.includes(".")) {
     return address;
   }
-  const [head, tail = ""] = address.split("::");
-  const groups = [...head.split(":"), ...Array<string>(PREFIX_GROUPS).fill("0"), ...tail.split(":")];
+  const [before, after] = address.split("::").map((side) => (side === "" ? [] : side.split(":")));
+  const squeezed = Math.max(0, ADDRESS_GROUPS - before.length - (after?.length ?? 0));
+  const groups = [...before, ...Array<string>(squeezed).fill("0"), ...(after ?? [])];
   return groups.slice(0, PREFIX_GROUPS).join(":");
 }
 

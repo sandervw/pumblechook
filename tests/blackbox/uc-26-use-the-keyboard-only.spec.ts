@@ -42,19 +42,7 @@ async function reachNoteByKeyboard(page: Page) {
   await expect(shown(page, FIRST_DRAFT.body)).toBeVisible();
 }
 
-test("UC-26 the keyboard alone reaches the bottle and sends a note", async ({ page }) => {
-  const exchange = await standInCreature(page, [{ words: "Here is what I will carry up.", draft: FIRST_DRAFT }]);
-  await page.goto("/");
-  await reachNoteByKeyboard(page);
-  expect(exchange.replies).toHaveLength(1);
-
-  await tabTo(page, button(page, contact.sendIt));
-  await page.keyboard.press("Enter");
-  await expect(shown(page, contact.sent)).toBeVisible();
-  expect(exchange.sends.map((send) => send.draft)).toEqual([FIRST_DRAFT]);
-});
-
-test("UC-26 the keyboard alone reaches Change it", async ({ page }) => {
+test("UC-26 the keyboard alone opens the chat, changes a note, and sends it", async ({ page }) => {
   const exchange = await standInCreature(page, [
     { words: "Here is what I will carry up.", draft: FIRST_DRAFT },
     { words: "Changed, as you asked.", draft: CHANGED_DRAFT },
@@ -69,4 +57,9 @@ test("UC-26 the keyboard alone reaches Change it", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(shown(page, CHANGED_DRAFT.body)).toBeVisible();
   expect(exchange.sends).toHaveLength(0);
+
+  await tabTo(page, button(page, contact.sendIt));
+  await page.keyboard.press("Enter");
+  await expect(shown(page, contact.sent)).toBeVisible();
+  expect(exchange.sends.map((send) => send.draft)).toEqual([CHANGED_DRAFT]);
 });

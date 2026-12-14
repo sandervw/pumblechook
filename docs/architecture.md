@@ -14,7 +14,7 @@ A functional core with adapter shells.
 | Upstream | Downstream | What crosses |
 |---|---|---|
 | Portfolio | `site/` and `tests/` | `parsePortfolio`, `listLinks`, and the `Portfolio`, `Project`, `OwnerMark`, and `BrokenRule` types, from `core/portfolio/index.ts` |
-| Contact | `worker/`, `site/`, and `tests/` | `checkChat`, `chatIsFull`, `briefFor`, `readReply`, `checkDraft`, `letterFrom`, `TURN_LIMIT`, `LINE_LENGTH`, `DRAFT_FIELDS`, `REPLY_PATH`, `SEND_PATH`, `REFUSALS`, and the `Turn`, `Draft`, `Reply`, `Letter`, and `BrokenRule` types, from `core/contact/index.ts` |
+| Contact | `worker/`, `site/`, and `tests/` | `checkChat`, `chatIsFull`, `briefFor`, `readReply`, `checkDraft`, `letterFrom`, `TURN_LIMIT`, `LINE_LENGTH`, `DRAFT_FIELDS`, `REPLY_PATH`, `SEND_PATH`, `REFUSALS`, and the `Turn`, `Draft`, `Reply`, `Letter`, `BrokenRule`, `ReplyRequest`, `SendRequest`, `SendAnswer`, and `Unchecked` types, from `core/contact/index.ts` |
 
 A shell calls contexts in turn and passes plain values; it makes no rule of its own. A new arrow or a new context changes this section.
 
@@ -34,7 +34,7 @@ A shell calls contexts in turn and passes plain values; it makes no rule of its 
 - **Visit:** the browser loads the page and the art of both compositions. Every link is an anchor in the HTML. Scene scripts then start the motion.
 - **Chat:** the browser posts the chat so far to `/api/contact/reply`. The Worker checks the rate limit and the bot token, has core check the turns and write the brief, and asks the model through OpenRouter. Core reads the model's answer; the Worker returns the creature's words, with a draft when the model wrote one.
 - **Send:** the browser posts the draft the visitor approved to `/api/contact/send`. The Worker checks the limit and the token, has core check the draft and build the letter, and Cloudflare Email Service sends it to the owner's inbox with the visitor's address in Reply-To.
-- **Form:** when the reply route answers 503, or the chat is full with no draft offered, the chat shows a form whose four fields make a draft, sent the same way. Changing a draft in a full chat opens the form holding that draft.
+- **Form:** when the reply route answers 503, or the chat is full with no draft offered, the chat shows a form whose four fields make a draft, sent the same way. Changing a draft in a full chat opens the form too. A form opened over a draft holds that draft.
 - **Redirect:** redirect rules send every pumblechook.dev URL and `www.pumblechook.com` to `https://pumblechook.com`.
 - **Analytics:** Cloudflare Web Analytics counts visits.
 
@@ -65,7 +65,7 @@ No database. Words and art are files in git. The Worker keeps nothing of a chat;
 - `GET /` returns the scene. `/robots.txt` and `/sitemap.xml` return the crawler files. Any other path returns the same page.
 - `POST /api/contact/reply` takes `{ turns, token }` and returns `{ words, draft }`, where `draft` is a draft or `null`.
 - `POST /api/contact/send` takes `{ draft, token }` and returns `{ sent: true }`.
-- Both routes answer a broken rule or a malformed request with 400, a failed bot check with 403, too many requests with 429, and a model, mail service, or bot check that cannot answer with 503, each as `{ error }`. A 503 names no cause. Every other `/api/` request gets 404.
+- Both routes answer a broken rule or a malformed request with 400, a failed bot check with 403, too many requests with 429, and a model, mail service, or bot check that cannot answer with 503, each as `{ error }`. A 503 carries no detail from the failed service. Every other `/api/` request gets 404.
 - Every link opens in the same tab.
 - With `prefers-reduced-motion: reduce`, nothing moves.
 - `public/_headers` sets a Content Security Policy allowing the site's own files, the analytics beacon, and the Turnstile bot check.
