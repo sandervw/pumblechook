@@ -4,6 +4,7 @@ import { test } from "node:test";
 import {
   briefFor,
   checkChat,
+  chatIsFull,
   checkDraft,
   type Draft,
   letterFrom,
@@ -38,6 +39,11 @@ test("a chat of eleven visitor turns breaks the turn limit", () => {
   assert.deepEqual(checkChat(chatWith(TURN_LIMIT + 1)), [
     { rule: "A chat holds at most 10 visitor turns", badValue: "11 visitor turns" },
   ]);
+});
+
+test("a chat is full at ten visitor turns", () => {
+  assert.equal(chatIsFull(chatWith(TURN_LIMIT - 1)), false);
+  assert.equal(chatIsFull(chatWith(TURN_LIMIT)), true);
 });
 
 test("a chat that ends on the creature is broken", () => {
@@ -100,6 +106,12 @@ test("an email that is not shaped like an address is broken", () => {
   assert.deepEqual(checkDraft({ ...DRAFT, email: "ada at example" }), [
     { rule: "A draft's email is one address of at most 254 characters", badValue: "ada at example" },
   ]);
+});
+
+test("an email holding a second address is broken", () => {
+  for (const email of ["ada@example.com,eve@example.com", "ada <ada@example.com>", "ada;eve@example.com"]) {
+    assert.ok(Array.isArray(checkDraft({ ...DRAFT, email })), email);
+  }
 });
 
 test("a body of 151 words is broken, 150 passes", () => {

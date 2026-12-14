@@ -1,14 +1,15 @@
 // The chat in the ink cloud: opens, talks, drafts, sends, and closes.
 
+import { chatIsFull, type Draft, DRAFT_FIELDS, type Turn } from "../../core/contact/index.ts";
+import { findPieces } from "../scene/find.ts";
 import type { BotCheck } from "./bot-check.ts";
-import { askReply, sendDraft, type Draft, type ReplyOutcome, type SendOutcome, type Turn } from "./contact-routes.ts";
-import { findPieces } from "./find.ts";
+import { askReply, sendDraft, type ReplyOutcome, type SendOutcome } from "./contact-routes.ts";
 
 /** What the chat is doing now. */
 type Phase = "talking" | "waiting" | "drafted" | "sending" | "sent" | "form" | "posting";
 
 /** A piece a phase may show. */
-type Shown = "lines" | "waiting" | "entry" | "choice" | "note" | "letter";
+type Shown = "lines" | "waiting" | "entry" | "choice" | "note" | "form";
 
 /** Which pieces each phase shows; the note only with a draft. */
 const SHOWS: Record<Phase, readonly Shown[]> = {
@@ -17,8 +18,8 @@ const SHOWS: Record<Phase, readonly Shown[]> = {
   drafted: ["lines", "choice", "note"],
   sending: ["lines", "waiting", "choice", "note"],
   sent: ["lines"],
-  form: ["letter"],
-  posting: ["letter"],
+  form: ["form"],
+  posting: ["form"],
 };
 const BUSY: readonly Phase[] = ["waiting", "sending", "posting"];
 
@@ -51,8 +52,8 @@ function findChat(scene: Element) {
     choice: pieceOf<HTMLElement>(cloud, ".choice"),
     sendNote: pieceOf<HTMLButtonElement>(cloud, ".send-note"),
     changeNote: pieceOf<HTMLButtonElement>(cloud, ".change-note"),
-    letter: pieceOf<HTMLFormElement>(cloud, ".letter"),
-    firstField: pieceOf<HTMLInputElement>(cloud, ".letter input[name='name']"),
+    form: pieceOf<HTMLFormElement>(cloud, ".form"),
+    firstField: pieceOf<HTMLInputElement>(cloud, `.form [name='${DRAFT_FIELDS[0]}']`),
     note: pieceOf<SVGGElement>(cloud, ".note"),
     sender: pieceOf<HTMLElement>(cloud, ".note .sender span"),
     body: pieceOf<HTMLElement>(cloud, ".note .body"),
@@ -67,7 +68,6 @@ async function settle(element: Element): Promise<void> {
 /** Run one composition's chat against the contact routes. */
 export function runChat(scene: Element, botCheck: BotCheck): void {
   const chat = findChat(scene);
-  const turnLimit = Number(chat.cloud.dataset.turnLimit);
   const words = { entryHint: chat.line.placeholder, ...readWords(chat.cloud) };
   const opening: Turn = { speaker: "creature", words: chat.opening.textContent ?? "" };
   const state: ChatState = { phase: "talking", turns: [opening], draft: null };
@@ -77,7 +77,7 @@ export function runChat(scene: Element, botCheck: BotCheck): void {
     const { phase, draft } = state;
     const shows = SHOWS[phase];
     chat.lines.hidden = !shows.includes("lines");
-    chat.letter.hidden = !shows.includes("letter");
+    chat.form.hidden = !shows.includes("form");
     chat.waiting.hidden = !shows.includes("waiting");
     chat.entry.hidden = !shows.includes("entry");
     chat.choice.hidden = !shows.includes("choice");
@@ -116,7 +116,7 @@ export function runChat(scene: Element, botCheck: BotCheck): void {
     for (const line of chat.lines.querySelectorAll(".creature, .visitor")) {
       line.remove();
     }
-    chat.letter.reset();
+    chat.form.reset();
     state.turns = [opening];
     state.draft = null;
     enter("talking");
@@ -175,7 +175,8 @@ export function runChat(scene: Element, botCheck: BotCheck): void {
     const unsent = state.turns.pop();
     visitorLine.remove();
     chat.line.value = unsent?.words ?? "";
-    enter("talking", status);
+    // A draft on show keeps its buttons.
+    enter(state.draft ? "drafted" : "talking", status);
   }
 
   /** Return where a reply leaves the chat. */
@@ -183,8 +184,7 @@ export function runChat(scene: Element, botCheck: BotCheck): void {
     if (draft) {
       return "drafted";
     }
-    const visitorTurns = state.turns.filter((turn) => turn.speaker === "visitor").length;
-    return visitorTurns >= turnLimit ? "form" : "talking";
+    return chatIsFull(state.turns) ? "form" : "talking";
   }
 
   /** Take the creature's answer to the visitor's last line. */
@@ -214,6 +214,17 @@ export function runChat(scene: Element, botCheck: BotCheck): void {
     chat.line.value = "";
     enter("waiting");
     hear(await ask((token) => askReply(state.turns, token)), visitorLine);
+  }
+
+  /** Copy a draft into the form, for changing by hand. */
+  function fillForm(draft: Draft): void {
+    for (const field of DRAFT_FIELDS) {
+      const place = chat.form.elements.namedItem(field);
+      if (!(place instanceof HTMLInputElement || place instanceof HTMLTextAreaElement)) {
+        throw new Error(`The form lacks its ${field} field.`);
+      }
+      place.value = draft[field];
+    }
   }
 
   /** Send a draft; on failure, return to where the visitor was. */
@@ -247,17 +258,20 @@ export function runChat(scene: Element, botCheck: BotCheck): void {
     }
   });
   chat.changeNote.addEventListener("click", () => {
-    enter("talking");
+    if (state.draft && chatIsFull(state.turns)) {
+      fillForm(state.draft);
+    }
+    enter(chatIsFull(state.turns) ? "form" : "talking");
     focusPhase();
   });
-  chat.letter.addEventListener("submit", (event) => {
+  chat.form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (state.phase !== "form") {
       return;
     }
-    const fields = new FormData(chat.letter);
-    const field = (name: string) => String(fields.get(name) ?? "").trim();
-    void carry({ name: field("name"), company: field("company"), email: field("email"), body: field("body") }, "posting", "form");
+    const fields = new FormData(chat.form);
+    const typed = DRAFT_FIELDS.map((field) => [field, String(fields.get(field) ?? "").trim()]);
+    void carry(Object.fromEntries(typed) as Draft, "posting", "form");
   });
 }
 

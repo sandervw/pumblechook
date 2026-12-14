@@ -1,10 +1,8 @@
+/** A draft's fields, in the order a letter names them. */
+export const DRAFT_FIELDS = ["name", "company", "email", "body"] as const;
+
 /** The message the creature offers to carry to the owner. */
-export interface Draft {
-  readonly name: string;
-  readonly company: string;
-  readonly email: string;
-  readonly body: string;
-}
+export type Draft = Readonly<Record<(typeof DRAFT_FIELDS)[number], string>>;
 
 /** One way a chat, reply, or draft fails a contact rule. */
 export interface BrokenRule {
@@ -25,7 +23,8 @@ export const BODY_WORDS = 150;
 const LINE_CHARACTERS = 80;
 const EMAIL_CHARACTERS = 254;
 const CONTROL_CHARACTER = /[\u0000-\u001f\u007f-\u009f]/;
-const EMAIL_SHAPE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+// No spaces, separators, quotes, or brackets on either side.
+const EMAIL_SHAPE = /^[^\s@,;:<>"()[\]\\]+@[^\s@,;:<>"()[\]\\.]+(\.[^\s@,;:<>"()[\]\\.]+)+$/;
 const SIGNATURE = "Written by a visitor through the contact chat on pumblechook.com.";
 
 /** Count the words in a piece of text. */

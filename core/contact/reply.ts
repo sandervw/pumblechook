@@ -1,5 +1,5 @@
 import { countVisitorTurns, DRAFT_FROM, LINE_LENGTH, type Turn } from "./chat.ts";
-import { type BrokenRule, checkDraft, describe, type Draft } from "./draft.ts";
+import { BODY_WORDS, type BrokenRule, checkDraft, describe, type Draft } from "./draft.ts";
 
 /** The creature's next turn: its words, and a draft or none. */
 export interface Reply {
@@ -19,7 +19,7 @@ Gather these, one or two at a time, in whatever order comes naturally:
 
 Once you have those, ask once whether there is anything else they want in the message. Then write the draft.
 
-The draft is the visitor's message to Sander, in the visitor's own first person and plain voice, not yours. Under 150 words. Use only what the visitor told you; invent nothing. The draft's company is the company's name alone; what it does belongs in the body. Put it in the draft field, and in words say briefly that it is ready to read. Until you write a draft, the draft field is null.
+The draft is the visitor's message to Sander, in the visitor's own first person and plain voice, not yours. Under ${BODY_WORDS} words. Use only what the visitor told you; invent nothing. The draft's company is the company's name alone; what it does belongs in the body. Put it in the draft field, and in words say briefly that it is ready to read. Until you write a draft, the draft field is null.
 
 If they ask for a change to a draft, write a new draft.
 

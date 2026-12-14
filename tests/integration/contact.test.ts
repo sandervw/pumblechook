@@ -121,6 +121,44 @@ test("a failing model gets 503", async () => {
   assert.ok("error" in ((await response.json()) as object));
 });
 
+test("a model's failure reaches the visitor without its detail", async () => {
+  stubOutbound("passes", () => new Response("secret upstream detail", { status: 402 }));
+
+  const response = await worker.fetch(post("/api/contact/reply", { turns: CHAT, token: "t" }), environmentWith("open", []));
+
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { error: "The creature cannot answer" });
+});
+
+test("an unreachable bot check gets 503", async () => {
+  globalThis.fetch = async (): Promise<Response> => {
+    throw new Error("network down");
+  };
+
+  const response = await worker.fetch(post("/api/contact/reply", { turns: CHAT, token: "t" }), environmentWith("open", []));
+
+  assert.equal(response.status, 503);
+});
+
+test("a body past 32 KB gets 400", async () => {
+  stubOutbound("passes", () => completion({ words: "Hm.", draft: null }));
+
+  const response = await worker.fetch(post("/api/contact/reply", { turns: CHAT, token: "x".repeat(40_000) }), environmentWith("open", []));
+
+  assert.equal(response.status, 400);
+});
+
+test("a mail failure gets 503", async () => {
+  stubOutbound("passes", () => completion({ words: "Hm.", draft: null }));
+  const environment = environmentWith("open", []);
+  const failing = { ...environment, EMAIL: { send: async (): Promise<unknown> => Promise.reject(new Error("mail down")) } };
+
+  const response = await worker.fetch(post("/api/contact/send", { draft: DRAFT, token: "t" }), failing);
+
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { error: "The letter cannot be sent" });
+});
+
 test("a send mails the letter to the owner with the visitor as Reply-To", async () => {
   stubOutbound("passes", () => completion({ words: "unused", draft: null }));
   const sent: unknown[] = [];

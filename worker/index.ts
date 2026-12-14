@@ -1,4 +1,4 @@
-import { type BrokenRule, checkChat, checkDraft, letterFrom, type Turn } from "../core/contact/index.ts";
+import { type BrokenRule, checkChat, checkDraft, letterFrom, REFUSALS, REPLY_PATH, SEND_PATH, type Turn } from "../core/contact/index.ts";
 import { askModel } from "./model.ts";
 import { checkBotToken, checkRateLimit, type RateLimit, readBody, Refusal, visitorAddress } from "./visitor.ts";
 
@@ -19,9 +19,6 @@ export interface Environment {
   readonly OWNER_INBOX: string;
 }
 
-const REPLY_PATH = "/api/contact/reply";
-const SEND_PATH = "/api/contact/send";
-
 /** Answer with a JSON body and a status code. */
 function answer(status: number, body: unknown): Response {
   return Response.json(body, { status });
@@ -34,7 +31,7 @@ function breaksRules(result: readonly Turn[] | readonly BrokenRule[]): result is
 
 /** Refuse a body that breaks a contact rule. */
 function refuseBrokenRules(brokenRules: readonly BrokenRule[]): never {
-  throw new Refusal(400, brokenRules.map((broken) => broken.rule).join("; "));
+  throw new Refusal(REFUSALS.brokenRule, brokenRules.map((broken) => broken.rule).join("; "));
 }
 
 /** Check a chat and return the creature's reply. */
@@ -50,7 +47,8 @@ async function replyRoute(request: Request, environment: Environment): Promise<R
   try {
     return answer(200, await askModel(turns, environment.OPENROUTER_KEY, environment.MODEL));
   } catch (error) {
-    throw new Refusal(503, error instanceof Error ? error.message : String(error));
+    console.error(`contact model unavailable: ${error instanceof Error ? error.message : String(error)}`);
+    throw new Refusal(REFUSALS.unavailable, "The creature cannot answer");
   }
 }
 
@@ -69,7 +67,8 @@ async function sendRoute(request: Request, environment: Environment): Promise<Re
     await environment.EMAIL.send({ from: environment.SENDER, to: environment.OWNER_INBOX, ...letter });
   } catch (error) {
     const code = typeof error === "object" && error !== null && "code" in error ? String(error.code) : "no code";
-    throw new Refusal(503, `The mail service failed (${code})`);
+    console.error(`contact mail unavailable: ${code}`);
+    throw new Refusal(REFUSALS.unavailable, "The letter cannot be sent");
   }
   return answer(200, { sent: true });
 }
@@ -98,7 +97,7 @@ async function handle(request: Request, environment: Environment): Promise<Respo
     if (!(error instanceof Refusal)) {
       throw error;
     }
-    console.error(`contact refused ${error.status}: ${error.status === 400 ? "broken rule" : error.message}`);
+    console.error(`contact refused ${error.status}: ${error.status === REFUSALS.brokenRule ? "broken rule" : error.message}`);
     return answer(error.status, { error: error.message });
   }
 }

@@ -101,3 +101,8 @@ export function checkChat(raw: unknown): Turn[] | BrokenRule[] {
 export function countVisitorTurns(turns: readonly Turn[]): number {
   return turns.filter((turn) => turn.speaker === "visitor").length;
 }
+
+/** Tell whether a chat has room for no more visitor turns. */
+export function chatIsFull(turns: readonly Turn[]): boolean {
+  return countVisitorTurns(turns) >= TURN_LIMIT;
+}

@@ -1,6 +1,7 @@
 // Cloudflare Turnstile, loaded on first need, with a fresh token per request.
 
 const SCRIPT_ADDRESS = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+const TOKEN_WAIT_MILLISECONDS = 30_000;
 
 /** The part of Turnstile's client API the chat uses. */
 interface Turnstile {
@@ -64,11 +65,15 @@ export class BotCheck {
   async token(): Promise<string> {
     this.prepare();
     const widget = await (this.#widget as Promise<Widget>);
-    return new Promise((resolve, reject) => {
+    const fresh = new Promise<string>((resolve, reject) => {
       this.#pending = { resolve, reject };
       widget.api.reset(widget.id);
       widget.api.execute(widget.container);
     });
+    const tooLate = new Promise<never>((_, reject) => {
+      setTimeout(() => reject(new Error("Turnstile gave no token in time.")), TOKEN_WAIT_MILLISECONDS);
+    });
+    return Promise.race([fresh, tooLate]);
   }
 
   /** Render an invisible widget that runs only when asked. */

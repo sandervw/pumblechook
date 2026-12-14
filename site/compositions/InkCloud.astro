@@ -1,6 +1,6 @@
 ---
 // The ink cloud the bottle opens, the chat, and the note.
-import { LINE_LENGTH, TURN_LIMIT } from "../../core/contact/index.ts";
+import { type Draft, DRAFT_FIELDS, LINE_LENGTH } from "../../core/contact/index.ts";
 import { CONTACT_WORDS } from "../content/contact.ts";
 import "../scene/contact.css";
 import { botKeyFor } from "./bot-key.ts";
@@ -18,6 +18,13 @@ const TRAIL_ROUNDNESS = 2;
 const TRAIL_SQUASH = 0.85;
 const NOTE = { width: 0.94, height: 0.6, drop: 0.46, turn: -1.6, inset: 18 };
 const botKey = botKeyFor(process.env);
+// How the form asks for each of a draft's fields.
+const FORM_FIELDS: Record<keyof Draft, { label: string; type: "text" | "email" | "textarea"; filledBy?: "name" | "organization" | "email" }> = {
+  name: { label: CONTACT_WORDS.formName, type: "text", filledBy: "name" },
+  company: { label: CONTACT_WORDS.formCompany, type: "text", filledBy: "organization" },
+  email: { label: CONTACT_WORDS.formEmail, type: "email", filledBy: "email" },
+  body: { label: CONTACT_WORDS.formMessage, type: "textarea" },
+};
 
 const { prefix, place } = Astro.props;
 const id = idsOf(prefix);
@@ -42,7 +49,7 @@ const swellFrom = `--swell-from: ${cloud.trail[0][0]}px ${cloud.trail[0][1]}px`;
 ---
 
 
-<g id={id("cloud")} class="contact cloud" data-state="shut" role="dialog" aria-label={CONTACT_WORDS.bottle} data-bot-key={botKey} data-turn-limit={TURN_LIMIT}
+<g id={id("cloud")} class="contact cloud" data-state="shut" role="dialog" aria-label={CONTACT_WORDS.bottle} data-bot-key={botKey}
   data-too-fast={CONTACT_WORDS.tooFast}
   data-failed={CONTACT_WORDS.failed}
   data-sent={CONTACT_WORDS.sent}
@@ -85,12 +92,15 @@ const swellFrom = `--swell-from: ${cloud.trail[0][0]}px ${cloud.trail[0][1]}px`;
         <button type="button" class="send-note">{CONTACT_WORDS.sendNote}</button>
         <button type="button" class="change-note">{CONTACT_WORDS.changeNote}</button>
       </div>
-      <form class="letter" hidden>
+      <form class="form" hidden>
         <p>{CONTACT_WORDS.formIntro}</p>
-        <label>{CONTACT_WORDS.formName}<input name="name" type="text" autocomplete="name" required /></label>
-        <label>{CONTACT_WORDS.formCompany}<input name="company" type="text" autocomplete="organization" required /></label>
-        <label>{CONTACT_WORDS.formEmail}<input name="email" type="email" autocomplete="email" required /></label>
-        <label>{CONTACT_WORDS.formMessage}<textarea name="body" rows="3" required></textarea></label>
+        {DRAFT_FIELDS.map((field) => {
+          const { label, type, filledBy } = FORM_FIELDS[field];
+          const place = type === "textarea"
+            ? <textarea name={field} rows="3" required></textarea>
+            : <input name={field} type={type} autocomplete={filledBy} required />;
+          return <label>{label}{place}</label>;
+        })}
         <button type="submit">{CONTACT_WORDS.sendNote}</button>
       </form>
     </div>

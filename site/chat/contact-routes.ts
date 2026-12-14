@@ -1,24 +1,6 @@
 // Posts the chat to the contact routes and reads their answers.
 
-const REPLY_ROUTE = "/api/contact/reply";
-const SEND_ROUTE = "/api/contact/send";
-const TOO_FAST = 429;
-const VOICELESS = 503;
-
-/** The message the creature offers to carry. */
-export interface Draft {
-  readonly name: string;
-  readonly company: string;
-  readonly email: string;
-  readonly body: string;
-}
-
-/** One thing said in the chat. */
-export interface Turn {
-  readonly speaker: "creature" | "visitor";
-  readonly words: string;
-  readonly draft?: Draft;
-}
+import { type Draft, DRAFT_FIELDS, REFUSALS, REPLY_PATH, SEND_PATH, type Turn } from "../../core/contact/index.ts";
 
 /** What the reply route's answer means for the chat. */
 export type ReplyOutcome =
@@ -53,20 +35,20 @@ function readDraft(raw: unknown): Draft | null {
     throw new Error(`The answer's draft is ${JSON.stringify(raw)}, not a draft.`);
   }
   const record = raw as Record<string, unknown>;
-  return { name: textAt(record, "name"), company: textAt(record, "company"), email: textAt(record, "email"), body: textAt(record, "body") };
+  return Object.fromEntries(DRAFT_FIELDS.map((field) => [field, textAt(record, field)])) as Draft;
 }
 
 /** Ask the creature for its next turn. */
 export async function askReply(turns: readonly Turn[], token: string): Promise<ReplyOutcome> {
-  const response = await post(REPLY_ROUTE, { turns, token });
-  if (response.status === TOO_FAST) {
+  const response = await post(REPLY_PATH, { turns, token });
+  if (response.status === REFUSALS.tooFast) {
     return { kind: "too-fast" };
   }
-  if (response.status === VOICELESS) {
+  if (response.status === REFUSALS.unavailable) {
     return { kind: "voiceless" };
   }
   if (!response.ok) {
-    console.error(`${REPLY_ROUTE} answered ${response.status}.`);
+    console.error(`${REPLY_PATH} answered ${response.status}.`);
     return { kind: "failed" };
   }
   const answer = (await response.json()) as Record<string, unknown>;
@@ -75,13 +57,13 @@ export async function askReply(turns: readonly Turn[], token: string): Promise<R
 
 /** Send a draft the visitor approved. */
 export async function sendDraft(draft: Draft, token: string): Promise<SendOutcome> {
-  const response = await post(SEND_ROUTE, { draft, token });
-  if (response.status === TOO_FAST) {
+  const response = await post(SEND_PATH, { draft, token });
+  if (response.status === REFUSALS.tooFast) {
     return { kind: "too-fast" };
   }
   const answer: unknown = response.ok ? await response.json() : null;
   if ((answer as { sent?: unknown } | null)?.sent !== true) {
-    console.error(`${SEND_ROUTE} answered ${response.status} with ${JSON.stringify(answer)}.`);
+    console.error(`${SEND_PATH} answered ${response.status} with ${JSON.stringify(answer)}.`);
     return { kind: "failed" };
   }
   return { kind: "sent" };

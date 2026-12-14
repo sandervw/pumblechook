@@ -1,4 +1,4 @@
-import { briefFor, readReply, type Reply, type Turn } from "../core/contact/index.ts";
+import { briefFor, DRAFT_FIELDS, readReply, type Reply, type Turn } from "../core/contact/index.ts";
 
 const COMPLETIONS_URL = "https://openrouter.ai/api/v1/chat/completions";
 const MODEL_TIMEOUT_MILLISECONDS = 20_000;
@@ -6,13 +6,8 @@ const OUTPUT_TOKENS = 600;
 
 const DRAFT_SCHEMA = {
   type: "object",
-  properties: {
-    name: { type: "string" },
-    company: { type: "string" },
-    email: { type: "string" },
-    body: { type: "string" },
-  },
-  required: ["name", "company", "email", "body"],
+  properties: Object.fromEntries(DRAFT_FIELDS.map((field) => [field, { type: "string" }])),
+  required: DRAFT_FIELDS,
   additionalProperties: false,
 };
 

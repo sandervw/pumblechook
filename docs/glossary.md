@@ -25,6 +25,8 @@ The ubiquitous language of Pumblechook, one line per term, grouped by bounded co
 - **Draft:** the message the creature offers to carry: a name, a company, an email address, and a body.
 - **Letter:** the email the owner receives, built from an approved draft.
 - **Owner's inbox:** the one address every letter goes to.
+- **Broken rule:** one way a chat, a reply, or a draft fails a contact rule.
+- **Full chat:** a chat holding all the visitor turns it may.
 
 ## Scene (site shell)
 
@@ -43,7 +45,8 @@ The ubiquitous language of Pumblechook, one line per term, grouped by bounded co
 - **Stare:** an eye opening wide and shuddering while a pointer rests on it.
 - **Bottle:** the corked bottle whose paper reads *Contact*; it opens the chat.
 - **Ink cloud:** the ink that swells from the creature's body and holds the chat.
-- **Note:** the draft shown as a scrap of parchment, with its send and change buttons.
+- **Note:** the draft shown as a scrap of parchment; its send and change buttons sit beneath it.
+- **Form:** four fields, for a name, a company, an email address, and a message, that make a draft without the creature.
 - **Sway:** the bottle's slight, uneven movement, which stops while a pointer rests on it.
 - **Swell:** the ink cloud growing from the body until it fills the middle of the scene.
 - **Tattoo:** faded ink on the creature's skin; one tattoo is the profile link.

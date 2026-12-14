@@ -1,9 +1,7 @@
 /* The bottle, the ink cloud, the chat, and the note. */
 
 .contact {
-  --cream: #f7e8c4;
   --slate: #a9c3c8;
-  --ink-text: #2b2118;
 }
 
 /* The bottle's word: dark ink on its paper, underlined like a link. */
@@ -25,7 +23,7 @@
 
 .bottle a:hover text,
 .bottle a:focus text {
-  fill: #9a2d14;
+  fill: var(--ink-reached);
 }
 
 .bottle a:focus-visible text {
@@ -119,12 +117,12 @@
 
 .chat-frame button:hover,
 .chat-frame button:focus-visible {
-  color: #ffd34a;
+  color: var(--link-glow);
   outline: none;
 }
 
 .chat-frame button:focus-visible {
-  text-shadow: 0 0 0.3em rgb(255 138 42 / 0.8);
+  text-shadow: 0 0 0.3em rgb(var(--focus-glow) / 0.8);
 }
 
 .chat-frame .close {
@@ -259,7 +257,7 @@
 }
 
 /* The form, when the creature has lost its voice. */
-.letter {
+.form {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0.3em 0.8em;
@@ -268,15 +266,15 @@
   overflow-y: auto;
 }
 
-.letter p {
+.form p {
   grid-column: 1 / -1;
 }
 
-.letter label {
+.form label {
   display: contents;
 }
 
-.letter :is(input, textarea) {
+.form :is(input, textarea) {
   font: inherit;
   font-style: italic;
   color: var(--slate);
@@ -287,12 +285,12 @@
   resize: none;
 }
 
-.letter :is(input, textarea):focus-visible {
+.form :is(input, textarea):focus-visible {
   outline: none;
-  border-bottom-color: #ffd34a;
+  border-bottom-color: var(--link-glow);
 }
 
-.letter button {
+.form button {
   grid-column: 1 / -1;
   justify-self: center;
   font-family: var(--font-name), serif;

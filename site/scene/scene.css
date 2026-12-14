@@ -19,7 +19,7 @@ body {
 
 .words text {
   font-family: var(--font-sentence), Georgia, serif;
-  fill: #f7e8c4;
+  fill: var(--cream);
 }
 
 .words .name {
@@ -27,7 +27,7 @@ body {
 }
 
 .owner text {
-  fill: #2b2118;
+  fill: var(--ink-text);
 }
 
 .owner .tag,
@@ -39,6 +39,9 @@ body {
 .scene {
   --link-glow: #ffd34a;
   --focus-glow: 255 138 42;
+  --cream: #f7e8c4;
+  --ink-text: #2b2118;
+  --ink-reached: #9a2d14;
 }
 
 .words a,
@@ -67,7 +70,7 @@ body {
 
 .owner a:hover text,
 .owner a:focus text {
-  fill: #9a2d14;
+  fill: var(--ink-reached);
 }
 
 /* Keyboard focus lights a link like the creature's eye. */
