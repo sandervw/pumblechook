@@ -16,15 +16,14 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - The scene's pieces and layouts are in `docs/image-spec.md`; the art method is in `docs/architecture.md`, section 9. In `.claude/launch.json`, `site` runs `astro dev` on port 4321 and `built` runs `npm run preview` on port 8787.
 - `docs/content.md` is signed off, and the reference screenshots are in `docs/reference/`.
 
+- Contact is live: a bottle opens a chat with the creature inside an ink cloud, and an approved draft is emailed to the owner. The scene pieces are in `site/compositions/`, the chat script in `site/chat/`, the rules in `core/contact/`, and the routes in `worker/`. UC-18 to UC-29 have specs.
+- Contact runs locally with `built`; the git-ignored `.dev.vars` holds the local secrets, and local mail is only written under `.wrangler/tmp/email/`. A local build prints Cloudflare's test bot-check key; Workers Builds prints the site's own.
+- The Worker holds three secrets, also set on the Preview base config. The `pumblechook` Turnstile widget covers pumblechook.com and the workers.dev Previews. The site's OpenRouter key has a daily limit of one dollar.
+- The owner's inbox stays a Worker secret; code alone fixes the recipient. Email Sending is on for pumblechook.com, and the inbox is a verified destination.
+
 ## Next
 
-Contact, issue 30: a bottle opens a chat with the creature inside an ink cloud, and an approved draft is emailed to the owner. The issue holds the CEO's decisions and the order of work.
-
-- It is PR 31 on `contact-mockup`: the scene pieces, the chat script in `site/chat/`, `core/contact/`, and `worker/`. The CEO approved its walkthrough. UC-18 to UC-29 have specs.
-- It waits on the CEO's yes to merge, which puts it live.
-- It runs locally with `built`; the git-ignored `.dev.vars` holds the local secrets, and local mail is only written under `.wrangler/tmp/email/`. A local build prints Cloudflare's test bot-check key; Workers Builds prints the site's own.
-- The three Worker secrets sit on an undeployed version of the Worker and on the Preview base config. The `pumblechook` Turnstile widget covers pumblechook.com and the workers.dev Previews. The site's OpenRouter key has a daily limit of one dollar.
-- The owner's inbox stays a Worker secret; code alone fixes the recipient. Email Sending is on for pumblechook.com, and the inbox is a verified destination.
+Nothing is planned. New work starts from the CEO.
 
 ## Parked
 
