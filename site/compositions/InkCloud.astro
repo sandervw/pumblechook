@@ -3,6 +3,7 @@
 import { LINE_LENGTH, TURN_LIMIT } from "../../core/contact/index.ts";
 import { CONTACT_WORDS } from "../content/contact.ts";
 import "../scene/contact.css";
+import { botKeyFor } from "./bot-key.ts";
 import { chatBox, cloudShape, tornPath, type ContactPlace } from "./contact-shapes.ts";
 import { idsOf, paintsOf } from "./paint.ts";
 
@@ -16,9 +17,7 @@ const DARK_INK = { tint: "#03090b", strength: 0.42 };
 const TRAIL_ROUNDNESS = 2;
 const TRAIL_SQUASH = 0.85;
 const NOTE = { width: 0.94, height: 0.6, drop: 0.46, turn: -1.6, inset: 18 };
-// Cloudflare's published always-pass invisible test key.
-const TEST_BOT_KEY = "1x00000000000000000000BB";
-const botKey = process.env.TURNSTILE_SITE_KEY ?? TEST_BOT_KEY;
+const botKey = botKeyFor(process.env);
 
 const { prefix, place } = Astro.props;
 const id = idsOf(prefix);

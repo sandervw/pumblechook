@@ -22,9 +22,9 @@ Contact, issue 30: a bottle opens a chat with the creature inside an ink cloud, 
 
 - The test build is on `contact-mockup`, unpushed: the scene pieces, `core/contact/`, and `worker/`. It runs locally with `built`; the git-ignored `.dev.vars` holds the local secrets, and local mail is only written under `.wrangler/tmp/email/`.
 - It waits on the CEO's walkthrough: the creature's voice, the wording, the sway, and the swell.
-- Then: Cloudflare for the live site (the three Worker secrets, a Turnstile widget and `TURNSTILE_SITE_KEY` in the build), black-box specs for UC-18 to UC-28, the three reviews, and the PR.
+- The three Worker secrets sit on an undeployed version of the Worker and on the Preview base config. The `pumblechook` Turnstile widget covers pumblechook.com and the workers.dev Previews.
+- Then: black-box specs for UC-18 to UC-28, the three reviews, the PR, and the CEO's yes to merge.
 - The owner's inbox stays a Worker secret; code alone fixes the recipient. Email Sending is on for pumblechook.com, and the inbox is a verified destination.
-- Unchecked: the chat's inputs on iOS Safari.
 
 ## Parked
 

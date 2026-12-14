@@ -97,7 +97,7 @@ tests/integration/     link checks, and the contact routes against a stand-in mo
 - **The model has no tools.** It returns words and at most a draft. Code sends the letter, to the one inbox, only after the visitor presses send on a draft they can read.
 - **Code builds the letter.** The model never sets a recipient, a subject, or a header. Names and addresses are one line each.
 - **The brief holds no secret.** Everything the model says reaches the page as plain text.
-- **Spend is capped** by the chat's limits, a rate limit per visitor address on each route, a Turnstile check on every request, and a daily credit limit on the OpenRouter key.
+- **Spend is capped** by the chat's limits, a rate limit per visitor address on each route, a Turnstile check on every request (the page prints the site's own key on Workers Builds and Cloudflare's test key elsewhere), and a daily credit limit on the OpenRouter key.
 - **Secrets:** `OPENROUTER_KEY`, `TURNSTILE_SECRET`, and `OWNER_INBOX` are Worker secrets, held locally in the git-ignored `.dev.vars`. The owner's inbox never reaches the repository, the page, or the model.
 - Workers Builds holds its deploy token inside Cloudflare. Previews are public.
 - Security review covers the `securityPaths` in `.claude/project.json`.
