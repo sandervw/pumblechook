@@ -8,7 +8,8 @@ const SMALLEST_READABLE = 12;
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 
-test("UC-15 the phone gets a tall picture with no sideways scroll", async ({ page }) => {
+test("UC-15 a phone gets a tall picture that reads and opens a link", async ({ page }) => {
+  await stubOutsideSites(page);
   await page.goto("/");
 
   const picture = await pictureArea(page);
@@ -17,11 +18,8 @@ test("UC-15 the phone gets a tall picture with no sideways scroll", async ({ pag
   expect(picture.height).toBeLessThanOrEqual(PHONE.height + 1);
   const sidewaysScroll = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(sidewaysScroll).toBeLessThanOrEqual(0);
-});
 
-test("UC-15 every name and link reads without a pinch", async ({ page }) => {
-  await page.goto("/");
-
+  // Every name and link reads without a pinch.
   const owner = page.getByText(ownerMark.name, { exact: true }).filter({ visible: true });
   await expect(owner).toBeVisible();
   await expect(page.getByText(ownerMark.tag, { exact: true }).filter({ visible: true })).toBeVisible();
@@ -35,6 +33,15 @@ test("UC-15 every name and link reads without a pinch", async ({ page }) => {
   for (const link of links) {
     await expectReadable(link);
   }
+
+  // Tapping a live site link opens it.
+  const project = projects[2];
+  const nameLink = linkTo(page, project.liveSiteLink);
+  await expect(nameLink).toHaveText(project.name);
+  // A visitor taps once the lettering shows; arms never hold still.
+  await page.evaluate(() => document.fonts.ready);
+  await nameLink.tap({ force: true });
+  await expect(page).toHaveURL(normalise(project.liveSiteLink));
 });
 
 /** Checks a link is on screen and large enough to tap. */
@@ -46,16 +53,3 @@ async function expectReadable(link: Locator) {
   expect(box.x).toBeGreaterThanOrEqual(0);
   expect(box.x + box.width).toBeLessThanOrEqual(PHONE.width);
 }
-
-test("UC-15 tapping a live site link opens it", async ({ page }) => {
-  await stubOutsideSites(page);
-  await page.goto("/");
-
-  const project = projects[2];
-  const nameLink = linkTo(page, project.liveSiteLink);
-  await expect(nameLink).toHaveText(project.name);
-  // A visitor taps once the lettering shows; arms never hold still.
-  await page.evaluate(() => document.fonts.ready);
-  await nameLink.tap({ force: true });
-  await expect(page).toHaveURL(normalise(project.liveSiteLink));
-});

@@ -2,9 +2,7 @@ import { expect, test } from "@playwright/test";
 import { ownerMark, projects } from "./support/content";
 import { linkTo } from "./support/visitor";
 
-test("UC-13 reading order follows the owner's mark, then projects in sheet order", async ({
-  page,
-}) => {
+test("UC-13 a screen reader speaks every piece in order, each link by name", async ({ page }) => {
   await page.goto("/");
   const spoken = await page.locator("body").ariaSnapshot();
 
@@ -20,11 +18,8 @@ test("UC-13 reading order follows the owner's mark, then projects in sheet order
     expect(found, `"${piece}" not spoken in order`).toBeGreaterThan(position);
     position = found;
   }
-});
 
-test("UC-13 each link is named for where it goes", async ({ page }) => {
-  await page.goto("/");
-
+  // Each link is named for where it goes.
   await expect(linkTo(page, ownerMark.profileLink)).toHaveAccessibleName(/github/i);
   for (const project of projects) {
     await expect(linkTo(page, project.liveSiteLink)).toHaveAccessibleName(
@@ -35,12 +30,6 @@ test("UC-13 each link is named for where it goes", async ({ page }) => {
     await expect(codeLink).toHaveAccessibleName(new RegExp(project.name));
     await expect(codeLink).toHaveAccessibleName(/code/i);
   }
-});
-
-test("UC-13 decorative pieces are passed over in silence", async ({
-  page,
-}) => {
-  await page.goto("/");
 
   // Any picture a reader announces must carry a name.
   for (const picture of await page.getByRole("img").all()) {

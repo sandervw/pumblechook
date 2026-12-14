@@ -1,14 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { ownerMark, projects } from "./support/content";
 
-for (const extraPath of ["/squid", "/deep/sea/anything"]) {
-  test(`UC-07 ${extraPath} shows the same scene as the root`, async ({
-    page,
-  }) => {
-    await page.goto("/");
-    const rootTitle = await page.title();
-    const rootWords = await page.locator("body").innerText();
+test("UC-07 an unknown address shows the same scene as the root", async ({ page }) => {
+  await page.goto("/");
+  const rootTitle = await page.title();
+  const rootWords = await page.locator("body").innerText();
 
+  for (const extraPath of ["/squid", "/deep/sea/anything"]) {
     await page.goto(extraPath);
     await expect(page).toHaveTitle(rootTitle);
     expect(await page.locator("body").innerText()).toBe(rootWords);
@@ -20,5 +18,5 @@ for (const extraPath of ["/squid", "/deep/sea/anything"]) {
       });
       await expect(nameLink).toBeVisible();
     }
-  });
-}
+  }
+});
