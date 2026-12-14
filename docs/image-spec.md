@@ -41,6 +41,9 @@ The scene is a stack of separate pieces:
 - The body: the outline of a painted piece, filled from a painted sheet.
 - Two eyes, each an eyeball under its own lid: cut from painted sheets.
 - Three painted fish, repeated to make the swarm.
+- The bottle: painted whole.
+- The ink cloud: cut from a painted sheet of ink by outlines drawn in code.
+- The note: cut from a painted sheet of parchment.
 
 ## Background
 
@@ -73,6 +76,22 @@ Five thick arms spread from under the body toward the right and the bottom. Each
 
 Six to ten lime-green fish slide back and forth in one patch of water, turning round at each end.
 
+## Bottle
+
+A corked bottle of moss-green glass floats in the open water past the tip of the fourth arm, below the third. A sheet of worn parchment lies inside it, tinted faintly green by the glass, with one corner curled over. The paper carries the word *Contact* as real text, underlined. The bottle sways slightly and unevenly, on a rhythm of its own, and stops while a pointer rests on it.
+
+## Ink cloud
+
+Following *Contact* makes blue-black ink swell slowly from the creature's body, at the root of the third arm, until it fills the middle of the scene. The cloud is two layers of cut paper, each a squared oval ringed with round puffs: a paler outer layer and a darker inner one. A trail of small puffs joins it to the body. The big eye stays uncovered. Closing the chat thins the cloud away.
+
+## Chat
+
+The chat sits inside the darker inner layer and never runs past it. The creature's lines are cream and upright, set to the left; the visitor's are slate-blue italics, set to the right. The opening line is in the names' blackletter. A thin cream rule underlines the place to type. Older lines scroll up out of the cloud. While the creature thinks, three dots bob in turn beneath the newest line.
+
+## Note
+
+A draft appears as a torn scrap of parchment laid a little askew over the ink: the heading, then the visitor's name, company, and address in italics, then the body. Beneath it sit two underlined words, one to send it and one to change it.
+
 ## Owner's mark
 
 One large whale's rib lies low in the sea floor at the lower right, its wide end buried in a mound. It rises in a shallow curve and leaves the scene at the right edge. Real text runs along it on one line: the name in large type, then the tag in italics.
@@ -83,7 +102,7 @@ Painted mounds, angled and uneven. The weed sways very slowly, each clump at its
 
 ## Tall composition
 
-Phones and other tall screens get the same pieces, re-arranged and stripped back. The body, upside down, fills the top quarter, with one giant eye right of centre and three tattoos: the tears, the upside-down cross, and *GitHub*. Five arms cross the screen from the left; the third stops short. Each carries only its name, with *(code)* beneath for a public repository, set nearer the left on some arms and the right on others. Four fish swim between the third and fourth arms. The rib curves up across the bottom, with the name and the tag beneath it; one clump of weed rises over its far end.
+Phones and other tall screens get the same pieces, re-arranged and stripped back. The body, upside down, fills the top quarter, with one giant eye right of centre and three tattoos: the tears, the upside-down cross, and *GitHub*. Five arms cross the screen from the left; the third stops short. Each carries only its name, with *(code)* beneath for a public repository, set nearer the left on some arms and the right on others. Four fish swim between the third and fourth arms, and the bottle floats past the tip of the third. The ink cloud covers most of the screen below the body. The rib curves up across the bottom, with the name and the tag beneath it; one clump of weed rises over its far end.
 
 ## Open choices
 

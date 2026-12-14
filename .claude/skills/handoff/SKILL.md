@@ -15,7 +15,11 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - The site is live at pumblechook.com, a Custom Domain on the `pumblechook` Worker, with Preview builds on. Redirect rules and proxied `100::` placeholder records send pumblechook.dev, its subdomains, and `www.pumblechook.com` to `https://pumblechook.com/`. Web Analytics injects its beacon automatically. 0-RTT is on for the pumblechook.com zone. The repository is public: code under MIT (`LICENSE-CODE`), art and wording all rights reserved (`LICENSE`).
 - The scene's pieces and layouts are in `docs/image-spec.md`; the art method is in `docs/architecture.md`, section 9. In `.claude/launch.json`, `site` runs `astro dev` on port 4321 and `built` runs `npm run preview` on port 8787.
 - `docs/content.md` is signed off, and the reference screenshots are in `docs/reference/`.
-- Image generation spend is approved up to $10 for the look-adjustments batch (body, weed, bone).
+
+- Contact is live: a bottle opens a chat with the creature inside an ink cloud, and an approved draft is emailed to the owner. The scene pieces are in `site/compositions/`, the chat script in `site/chat/`, the rules in `core/contact/`, and the routes in `worker/`. UC-18 to UC-29 have specs.
+- Contact runs locally with `built`; the git-ignored `.dev.vars` holds the local secrets, and local mail is only written under `.wrangler/tmp/email/`. A local build prints Cloudflare's test bot-check key; Workers Builds prints the site's own.
+- The Worker holds three secrets, also set on the Preview base config. The `pumblechook` Turnstile widget covers pumblechook.com and the workers.dev Previews. The site's OpenRouter key has a daily limit of one dollar.
+- The owner's inbox stays a Worker secret; code alone fixes the recipient. Email Sending is on for pumblechook.com, and the inbox is a verified destination.
 
 ## Next
 
@@ -45,3 +49,5 @@ Nothing is planned. New work starts from the CEO.
 - Chrome paints nothing from defs inside a hidden SVG. Each composition keeps its own defs, and every id starts with the composition's name.
 - `getByText` also finds the hidden composition's words; add `.filter({ visible: true })`.
 - A Preview answers a plain request for an unknown path with 404; a browser's navigation gets the page.
+- The simple-code hook checks every code file written, scratch scripts included.
+- The `image` skill's script takes a prompt, `--aspect`, and `--out` only.

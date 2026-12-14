@@ -1,0 +1,331 @@
+/* The bottle, the ink cloud, the chat, and the note. */
+
+.contact {
+  --slate: #a9c3c8;
+}
+
+/* The bottle's word: dark ink on its paper, underlined like a link. */
+.bottle a {
+  cursor: pointer;
+}
+
+.bottle a:focus-visible {
+  outline: none;
+}
+
+.bottle text {
+  font-family: var(--font-name), serif;
+  fill: var(--ink-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.bottle a:hover text,
+.bottle a:focus text {
+  fill: var(--ink-reached);
+}
+
+.bottle a:focus-visible text {
+  stroke: rgb(var(--focus-glow) / 0.5);
+  stroke-width: 0.24em;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* The open cloud covers the bottle, as if it lay beneath. */
+.scene:has(.cloud[data-state="open"]) .bottle {
+  visibility: hidden;
+}
+
+/* The cloud: shut, open, or thinning away. */
+.cloud .ink {
+  transform-box: view-box;
+  transform-origin: var(--swell-from);
+}
+
+.cloud[data-state="shut"] {
+  visibility: hidden;
+}
+
+.cloud[data-state="shut"] .ink {
+  opacity: 0;
+}
+
+.cloud[data-state="shut"] :is(.outer, .inner) {
+  transform: scale(0.02);
+}
+
+.cloud[data-state="shut"] .chat {
+  opacity: 0;
+}
+
+.cloud[data-state="thinning"] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cloud[data-state="open"] .trail {
+    transition: opacity 0.4s ease-out;
+  }
+
+  .cloud[data-state="open"] :is(.outer, .inner) {
+    transition:
+      transform 2.5s cubic-bezier(0.16, 1, 0.3, 1) 0.4s,
+      opacity 0.6s ease-out 0.4s;
+  }
+
+  /* The inner ink swells a beat behind the outer. */
+  .cloud[data-state="open"] .inner {
+    transition-delay: 0.75s;
+  }
+
+  .cloud[data-state="open"] .chat {
+    transition: opacity 0.5s ease-out 2.9s;
+  }
+
+  .cloud[data-state="thinning"] {
+    transition: opacity 1s ease-in;
+  }
+}
+
+/* The chat: cream creature lines left, slate visitor lines right. */
+.chat-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: var(--font-sentence), Georgia, serif;
+  line-height: 1.3;
+  color: var(--cream);
+}
+
+.chat-frame p {
+  margin: 0;
+}
+
+.chat-frame button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.chat-frame button:hover,
+.chat-frame button:focus-visible {
+  color: var(--link-glow);
+  outline: none;
+}
+
+.chat-frame button:focus-visible {
+  text-shadow: 0 0 0.3em rgb(var(--focus-glow) / 0.8);
+}
+
+.chat-frame .close {
+  align-self: flex-end;
+  font-style: italic;
+  font-size: 0.8em;
+}
+
+.lines {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.lines .opening {
+  margin-bottom: 1em;
+  font-family: var(--font-name), serif;
+  font-size: 1.45em;
+}
+
+.lines .creature,
+.chat-frame .status {
+  margin: 0 18% 0.75em 0;
+}
+
+.lines .visitor {
+  margin: 0 0 0.75em 18%;
+  color: var(--slate);
+  font-style: italic;
+  text-align: right;
+}
+
+/* The waiting mark: dots that bob in turn while the creature thinks. */
+.lines .waiting {
+  margin-bottom: 0.75em;
+  font-size: 1.5em;
+  line-height: 1;
+}
+
+.waiting span {
+  display: inline-block;
+  margin-right: 0.12em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .waiting span {
+    animation: bob 1.2s ease-in-out infinite;
+    animation-delay: calc(var(--beat) * 0.16s);
+  }
+}
+
+@keyframes bob {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0);
+  }
+
+  28% {
+    transform: translateY(-0.3em);
+  }
+}
+
+/* Above a note, only the creature's newest line shows. */
+.lines.under-note > :not(:nth-last-child(1 of .creature), .waiting) {
+  display: none;
+}
+
+/* The waiting mark takes that line's place. */
+.lines.under-note:has(> .waiting:not([hidden])) > .creature {
+  display: none;
+}
+
+.lines.under-note .creature {
+  margin-right: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chat-frame .status:empty {
+  display: none;
+}
+
+/* A thin cream rule underlines the place to type. */
+.entry {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: auto;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--cream);
+}
+
+.entry input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-style: italic;
+  color: var(--slate);
+  background: none;
+  border: none;
+  padding: 0;
+  outline: none;
+}
+
+.entry input::placeholder {
+  color: var(--slate);
+  opacity: 0.8;
+}
+
+.entry button,
+.choice button {
+  font-family: var(--font-name), serif;
+  font-size: 1.15em;
+}
+
+.choice {
+  display: flex;
+  justify-content: center;
+  gap: 2.4em;
+  margin-top: auto;
+}
+
+.choice button {
+  font-size: 1.25em;
+}
+
+.chat-frame [hidden] {
+  display: none;
+}
+
+/* The form, when the creature has lost its voice. */
+.form {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3em 0.8em;
+  align-items: baseline;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.form p {
+  grid-column: 1 / -1;
+}
+
+.form label {
+  display: contents;
+}
+
+.form :is(input, textarea) {
+  font: inherit;
+  font-style: italic;
+  color: var(--slate);
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--cream);
+  padding: 0;
+  resize: none;
+}
+
+.form :is(input, textarea):focus-visible {
+  outline: none;
+  border-bottom-color: var(--link-glow);
+}
+
+.form button {
+  grid-column: 1 / -1;
+  justify-self: center;
+  font-family: var(--font-name), serif;
+  font-size: 1.25em;
+}
+
+/* The note: dark ink on torn parchment. */
+.note-words {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  font-family: var(--font-sentence), Georgia, serif;
+  line-height: 1.28;
+  color: var(--ink-text);
+}
+
+.note-words p {
+  margin: 0;
+  font-size: 0.86em;
+}
+
+.note-words .heading {
+  font-family: var(--font-name), serif;
+  font-size: 1.3em;
+}
+
+.note-words .sender {
+  margin-bottom: 0.5em;
+  font-style: italic;
+}
+
+/* Turnstile shows itself here only if it must ask the visitor. */
+.bot-check {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}

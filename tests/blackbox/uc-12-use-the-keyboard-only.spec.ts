@@ -18,7 +18,8 @@ async function tabThroughPage(page: Page): Promise<TabStop[]> {
     await page.keyboard.press("Tab");
     const focused = page.locator(":focus");
     if ((await focused.count()) === 0) break;
-    const address = normalise((await focused.getAttribute("href")) ?? "about:blank");
+    // The bottle links within the page.
+    const address = new URL((await focused.getAttribute("href")) ?? "about:blank", page.url()).href;
     if (stops.some((stop) => stop.address === address)) break;
     const box = await focused.boundingBox();
     if (!box) throw new Error(`focused link has no box: ${address}`);

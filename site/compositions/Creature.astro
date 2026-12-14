@@ -73,6 +73,9 @@ const lids = eyes.map((eye) => lidPath(eye, LID_REST));
   }
 </g>
 
+<!-- The ink cloud swells from beneath the body. -->
+<slot name="beneath-body" />
+
 <g aria-hidden="true" pointer-events="none">
   <g filter={paint("shadow")}>
     <g mask={paint("body-shape")}>

@@ -1,0 +1,119 @@
+---
+// The ink cloud the bottle opens, the chat, and the note.
+import { type Draft, DRAFT_FIELDS, LINE_LENGTH } from "../../core/contact/index.ts";
+import { CONTACT_WORDS } from "../content/contact.ts";
+import "../scene/contact.css";
+import { botKeyFor } from "./bot-key.ts";
+import { chatBox, cloudShape, tornPath, type ContactPlace } from "./contact-shapes.ts";
+import { idsOf, paintsOf } from "./paint.ts";
+
+interface Props {
+  prefix: string;
+  place: ContactPlace;
+}
+
+const PALE_INK = { tint: "#5b7f8c", strength: 0.14 };
+const DARK_INK = { tint: "#03090b", strength: 0.42 };
+const TRAIL_ROUNDNESS = 2;
+const TRAIL_SQUASH = 0.85;
+const NOTE = { width: 0.94, height: 0.6, drop: 0.46, turn: -1.6, inset: 18 };
+const botKey = botKeyFor(process.env);
+// How the form asks for each of a draft's fields.
+const FORM_FIELDS: Record<keyof Draft, { label: string; type: "text" | "email" | "textarea"; filledBy?: "name" | "organization" | "email" }> = {
+  name: { label: CONTACT_WORDS.formName, type: "text", filledBy: "name" },
+  company: { label: CONTACT_WORDS.formCompany, type: "text", filledBy: "organization" },
+  email: { label: CONTACT_WORDS.formEmail, type: "email", filledBy: "email" },
+  body: { label: CONTACT_WORDS.formMessage, type: "textarea" },
+};
+
+const { prefix, place } = Astro.props;
+const id = idsOf(prefix);
+const paint = paintsOf(prefix);
+const { cloud } = place;
+const trail = cloud.trail.map(([across, down, radius], puffIndex) => ({
+  kind: "trail",
+  shape: cloudShape([across, down], [radius, radius * TRAIL_SQUASH], TRAIL_ROUNDNESS, 11 + puffIndex),
+  ...PALE_INK,
+}));
+const innerRadii: [number, number] = [cloud.radii[0] * cloud.inner, cloud.radii[1] * cloud.inner];
+const layers = [
+  ...trail,
+  { kind: "outer", shape: cloudShape(cloud.centre, cloud.radii, cloud.power, 5), ...PALE_INK },
+  { kind: "inner", shape: cloudShape(cloud.centre, innerRadii, cloud.power, 23), ...DARK_INK },
+];
+const box = chatBox(cloud, place.chat.height, place.chat.type);
+const note = { width: box.width * NOTE.width, height: box.height * NOTE.height };
+const noteMiddle = `translate(${box.x + box.width / 2} ${box.y + box.height * NOTE.drop}) rotate(${NOTE.turn})`;
+// The cloud swells from the first puff of its trail.
+const swellFrom = `--swell-from: ${cloud.trail[0][0]}px ${cloud.trail[0][1]}px`;
+---
+
+
+<g id={id("cloud")} class="contact cloud" data-state="shut" role="dialog" aria-label={CONTACT_WORDS.bottle} data-bot-key={botKey}
+  data-too-fast={CONTACT_WORDS.tooFast}
+  data-failed={CONTACT_WORDS.failed}
+  data-sent={CONTACT_WORDS.sent}
+  data-change-hint={CONTACT_WORDS.changeHint}
+  style={swellFrom}>
+  <defs>
+    {
+      layers.map((layer, layerIndex) => (
+        <g id={id(`ink-${layerIndex}`)}>
+          <path d={layer.shape.body} />
+          {layer.shape.puffs.map((puff) => (
+            <circle cx={puff.centre[0].toFixed(1)} cy={puff.centre[1].toFixed(1)} r={puff.radius.toFixed(1)} />
+          ))}
+        </g>
+      ))
+    }
+  </defs>
+  {
+    layers.map((layer, layerIndex) => (
+      <g class={`ink ${layer.kind}`} filter={paint("shadow")}>
+        <use href={`#${id(`ink-${layerIndex}`)}`} fill={paint("ink")} />
+        <use href={`#${id(`ink-${layerIndex}`)}`} fill={layer.tint} opacity={layer.strength} />
+      </g>
+    ))
+  }
+
+  <foreignObject class="chat" x={box.x} y={box.y} width={box.width} height={box.height}>
+    <div class="chat-frame" style={`font-size: ${box.type}px`}>
+      <button type="button" class="close">{CONTACT_WORDS.close}</button>
+      <div class="lines" aria-live="polite">
+        <p class="opening">{CONTACT_WORDS.opening}</p>
+        <p class="waiting" hidden>{[...CONTACT_WORDS.waiting].map((dot, beat) => <span style={`--beat: ${beat}`}>{dot}</span>)}</p>
+      </div>
+      <p class="status" aria-live="polite"></p>
+      <form class="entry">
+        <input name="line" type="text" maxlength={LINE_LENGTH} autocomplete="off" placeholder={CONTACT_WORDS.entryHint} aria-label={CONTACT_WORDS.entryHint} />
+        <button type="submit">{CONTACT_WORDS.say}</button>
+      </form>
+      <div class="choice" hidden>
+        <button type="button" class="send-note">{CONTACT_WORDS.sendNote}</button>
+        <button type="button" class="change-note">{CONTACT_WORDS.changeNote}</button>
+      </div>
+      <form class="form" hidden>
+        <p>{CONTACT_WORDS.formIntro}</p>
+        {DRAFT_FIELDS.map((field) => {
+          const { label, type, filledBy } = FORM_FIELDS[field];
+          const place = type === "textarea"
+            ? <textarea name={field} rows="3" required></textarea>
+            : <input name={field} type={type} autocomplete={filledBy} required />;
+          return <label>{label}{place}</label>;
+        })}
+        <button type="submit">{CONTACT_WORDS.sendNote}</button>
+      </form>
+    </div>
+  </foreignObject>
+
+  <g class="note" transform={noteMiddle} filter={paint("shadow")} style="display: none">
+    <path d={tornPath(note.width, note.height, 7)} fill={paint("parchment")}></path>
+    <foreignObject x={-note.width / 2 + NOTE.inset} y={-note.height / 2 + 12} width={note.width - NOTE.inset * 2} height={note.height - 20}>
+      <div class="note-words" aria-live="polite" style={`font-size: ${box.type}px`}>
+        <p class="heading">{CONTACT_WORDS.noteHeading}</p>
+        <p class="sender">{CONTACT_WORDS.noteFrom} <span></span></p>
+        <p class="body"></p>
+      </div>
+    </foreignObject>
+  </g>
+</g>

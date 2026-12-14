@@ -3,6 +3,7 @@
 import type { Eye } from "../scene/eyes.ts";
 import type { Curve, Limb, Point } from "../scene/limb.ts";
 import type { Water } from "../scene/swarm.ts";
+import type { ContactPlace } from "./contact-shapes.ts";
 import type { Lettering } from "./rows.ts";
 
 const ARM_TUCK = 60;
@@ -54,11 +55,18 @@ const TATTOOS = {
 /** The water between the third and fourth arms. */
 const WATER: Water = {
   left: 60,
-  right: 320,
+  right: 276,
   top: 474,
   bottom: 504,
-  starts: [[90, 486], [296, 500], [150, 504], [244, 482]],
+  starts: [[90, 486], [262, 500], [150, 504], [244, 482]],
+};
+
+/** The bottle past the third arm; the cloud fills most below. */
+const CONTACT: ContactPlace = {
+  bottle: { at: [338, 492], turn: -12, scale: 0.72 },
+  cloud: { centre: [195, 480], radii: [200, 270], power: 4.5, inner: 0.92, trail: [[172, 214, 20]] },
+  chat: { height: 340, type: 16 },
 };
 
 /** Where the tall composition puts every piece. */
-export const TALL = { id: "tall", frame: FRAME, glow: GLOW, arms: ARMS, body: BODY, rib: RIB, weed: WEED, eyes: EYES, tattoos: TATTOOS, water: WATER };
+export const TALL = { id: "tall", frame: FRAME, glow: GLOW, arms: ARMS, body: BODY, rib: RIB, weed: WEED, eyes: EYES, tattoos: TATTOOS, water: WATER, contact: CONTACT };

@@ -15,6 +15,19 @@ The ubiquitous language of Pumblechook, one line per term, grouped by bounded co
 - **Broken rule:** one way the content fails a portfolio rule, naming the bad value.
 - **Content sheet:** `docs/content.md`, the CEO-approved words and links.
 
+## Contact (core)
+
+- **Chat:** the visitor's talk with the creature, as an ordered list of turns.
+- **Turn:** one thing said in a chat, by the visitor or the creature.
+- **Opening line:** the creature's fixed first turn.
+- **Brief:** the instructions the model answers under.
+- **Reply:** the creature's next turn: its words, and a draft or none.
+- **Draft:** the message the creature offers to carry: a name, a company, an email address, and a body.
+- **Letter:** the email the owner receives, built from an approved draft.
+- **Owner's inbox:** the one address every letter goes to.
+- **Broken rule:** one way a chat, a reply, or a draft fails a contact rule.
+- **Full chat:** a chat holding all the visitor turns it may.
+
 ## Scene (site shell)
 
 - **Scene:** the whole picture a visitor sees.
@@ -30,6 +43,12 @@ The ubiquitous language of Pumblechook, one line per term, grouped by bounded co
 - **Wriggle:** an arm's slow, constant movement, which stops while a pointer rests on the arm.
 - **Blink:** an eye closing and reopening on its own.
 - **Stare:** an eye opening wide and shuddering while a pointer rests on it.
+- **Bottle:** the corked bottle whose paper reads *Contact*; it opens the chat.
+- **Ink cloud:** the ink that swells from the creature's body and holds the chat.
+- **Note:** the draft shown as a scrap of parchment; its send and change buttons sit beneath it.
+- **Form:** four fields, for a name, a company, an email address, and a message, that make a draft without the creature.
+- **Sway:** the bottle's slight, uneven movement, which stops while a pointer rests on it.
+- **Swell:** the ink cloud growing from the body until it fills the middle of the scene.
 - **Tattoo:** faded ink on the creature's skin; one tattoo is the profile link.
 - **Wavering light:** the slow shift of light across the scene.
 - **Art method:** the way pieces are made: cut paper or whole painted pieces.

@@ -1,6 +1,7 @@
 // Runs the scene's motion in the visitor's browser.
 
 import { drift, findArms } from "./arms.ts";
+import { findBottle, sway } from "./bottle.ts";
 import { blink, findEyes, type Eye } from "./eyes.ts";
 import type { Limb } from "./limb.ts";
 import { findSwarm, slideSwarm, type Water } from "./swarm.ts";
@@ -21,6 +22,7 @@ export function runScene(scene: Element, pieces: MovingPieces): void {
   const arms = findArms(scene, pieces.arms);
   const gaze = findEyes(scene, pieces.eyes, Math.random);
   const swarm = findSwarm(scene, pieces.water, Math.random);
+  const bottle = findBottle(scene);
   let lastFrame = 0;
 
   /** Draw one frame and ask for the next. */
@@ -33,6 +35,7 @@ export function runScene(scene: Element, pieces: MovingPieces): void {
       drift(arms, elapsed);
       slideSwarm(swarm, pieces.water, elapsed, Math.random);
       blink(gaze, time, elapsed, Math.random);
+      sway(bottle, elapsed);
     }
     requestAnimationFrame(animate);
   }

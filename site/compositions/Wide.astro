@@ -6,8 +6,10 @@ import weedOne from "../art/weed-1.webp";
 import weedTwo from "../art/weed-2.webp";
 import { centreLine, limbLength, linePath, STILL } from "../scene/limb.ts";
 import "../scene/scene.css";
+import Bottle from "./Bottle.astro";
 import Creature from "./Creature.astro";
 import Frame from "./Frame.astro";
+import InkCloud from "./InkCloud.astro";
 import { loadMeasure } from "./measure.ts";
 import { idsOf, paintsOf } from "./paint.ts";
 import Rows from "./Rows.astro";
@@ -50,7 +52,11 @@ const ownerBlocks = layOutOwner(ownerMark, WIDE.rib, measure);
     <Rows blocks={ownerBlocks} lineId={id("rib-line")} line={ribLine} />
   </g>
 
-  <Creature prefix={WIDE.id} arms={WIDE.arms} words={words} body={WIDE.body} eyes={WIDE.eyes} />
+  <Creature prefix={WIDE.id} arms={WIDE.arms} words={words} body={WIDE.body} eyes={WIDE.eyes}>
+    <InkCloud slot="beneath-body" prefix={WIDE.id} place={WIDE.contact} />
+  </Creature>
 
   <Tattoos prefix={WIDE.id} profileLink={ownerMark.profileLink} places={WIDE.tattoos} />
+
+  <Bottle prefix={WIDE.id} place={WIDE.contact.bottle} />
 </Frame>
