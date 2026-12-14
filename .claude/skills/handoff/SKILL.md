@@ -23,7 +23,7 @@ Contact, issue 30: a bottle opens a chat with the creature inside an ink cloud, 
 - The test build is on `contact-mockup`, unpushed: the scene pieces, `core/contact/`, and `worker/`. It runs locally with `built`; the git-ignored `.dev.vars` holds the local secrets, and local mail is only written under `.wrangler/tmp/email/`.
 - It waits on the CEO's walkthrough: the creature's voice, the wording, the sway, and the swell.
 - Then: Cloudflare for the live site (the three Worker secrets, the sender's domain in Email Service, the inbox as a verified destination, a Turnstile widget and `TURNSTILE_SITE_KEY` in the build), black-box specs for UC-18 to UC-28, the three reviews, and the PR.
-- Open with the CEO: whether the mail binding is locked to the inbox, which would print the inbox in the public repository.
+- The owner's inbox stays a Worker secret; code alone fixes the recipient. Email Sending is off for pumblechook.com, and the inbox is no verified destination yet; `wrangler email` can set up both.
 - Unchecked: the chat's inputs on iOS Safari.
 
 ## Parked

@@ -93,13 +93,12 @@ export function runChat(scene: Element, botCheck: BotCheck): void {
     }
   }
 
-  /** Add one line, as plain text, and keep the newest in view. */
+  /** Add one line, as plain text. */
   function say(speaker: Turn["speaker"], text: string): HTMLElement {
     const line = document.createElement("p");
     line.className = speaker;
     line.textContent = text;
     chat.waiting.before(line);
-    chat.lines.scrollTop = chat.lines.scrollHeight;
     return line;
   }
 
@@ -108,6 +107,8 @@ export function runChat(scene: Element, botCheck: BotCheck): void {
     state.phase = phase;
     chat.status.textContent = status;
     render();
+    // Scroll last, so the waiting mark stays in view too.
+    chat.lines.scrollTop = chat.lines.scrollHeight;
   }
 
   /** Start over with only the opening line. */

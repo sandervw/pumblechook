@@ -7,7 +7,7 @@ export const CONTACT_WORDS = {
   entryHint: "Say something…",
   say: "Send",
   close: "(close)",
-  waiting: "…",
+  waiting: "...",
   noteHeading: "To Sander",
   noteFrom: "from",
   sendNote: "Send it",

@@ -158,6 +158,37 @@
   text-align: right;
 }
 
+/* The waiting mark: dots that bob in turn while the creature thinks. */
+.lines .waiting {
+  margin-bottom: 0.75em;
+  font-size: 1.5em;
+  line-height: 1;
+}
+
+.waiting span {
+  display: inline-block;
+  margin-right: 0.12em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .waiting span {
+    animation: bob 1.2s ease-in-out infinite;
+    animation-delay: calc(var(--beat) * 0.16s);
+  }
+}
+
+@keyframes bob {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0);
+  }
+
+  28% {
+    transform: translateY(-0.3em);
+  }
+}
+
 /* Above a note, only the creature's newest line shows. */
 .lines.under-note > :not(:nth-last-child(1 of .creature), .waiting) {
   display: none;

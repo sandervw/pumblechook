@@ -75,7 +75,7 @@ const swellFrom = `--swell-from: ${cloud.trail[0][0]}px ${cloud.trail[0][1]}px`;
       <button type="button" class="close">{CONTACT_WORDS.close}</button>
       <div class="lines" aria-live="polite">
         <p class="opening">{CONTACT_WORDS.opening}</p>
-        <p class="waiting" hidden>{CONTACT_WORDS.waiting}</p>
+        <p class="waiting" hidden>{[...CONTACT_WORDS.waiting].map((dot, beat) => <span style={`--beat: ${beat}`}>{dot}</span>)}</p>
       </div>
       <p class="status" aria-live="polite"></p>
       <form class="entry">

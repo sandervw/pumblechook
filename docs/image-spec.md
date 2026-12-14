@@ -86,7 +86,7 @@ Following *Contact* makes blue-black ink swell slowly from the creature's body, 
 
 ## Chat
 
-The chat sits inside the darker inner layer and never runs past it. The creature's lines are cream and upright, set to the left; the visitor's are slate-blue italics, set to the right. The opening line is in the names' blackletter. A thin cream rule underlines the place to type. Older lines scroll up out of the cloud.
+The chat sits inside the darker inner layer and never runs past it. The creature's lines are cream and upright, set to the left; the visitor's are slate-blue italics, set to the right. The opening line is in the names' blackletter. A thin cream rule underlines the place to type. Older lines scroll up out of the cloud. While the creature thinks, three dots bob in turn beneath the newest line.
 
 ## Note
 
