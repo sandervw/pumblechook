@@ -54,13 +54,22 @@ if (Array.isArray(parsed)) {
 <script>
   import { TALL } from "../compositions/tall-layout.ts";
   import { WIDE } from "../compositions/wide-layout.ts";
+  import { BotCheck } from "../scene/bot-check.ts";
+  import { runChat } from "../scene/chat.ts";
   import { runScene } from "../scene/scene.ts";
 
+  // Both compositions print the same public key.
+  const siteKey = document.querySelector<SVGElement>("[data-bot-key]")?.dataset.botKey;
+  if (!siteKey) {
+    throw new Error("The page lacks its bot-check site key.");
+  }
+  const botCheck = new BotCheck(siteKey);
   for (const layout of [WIDE, TALL]) {
     const scene = document.querySelector(`#${layout.id}`);
     if (!scene) {
       throw new Error(`The page lacks its #${layout.id} picture.`);
     }
     runScene(scene, layout);
+    runChat(scene, botCheck);
   }
 </script>

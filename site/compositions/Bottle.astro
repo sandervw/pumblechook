@@ -1,0 +1,31 @@
+---
+// The bottle with its message; following it opens the ink cloud.
+import bottleArt from "../art/bottle.webp";
+import { CONTACT_WORDS } from "../content/contact.ts";
+import "../scene/contact.css";
+import type { ContactPlace } from "./contact-shapes.ts";
+import { idsOf, paintsOf } from "./paint.ts";
+
+interface Props {
+  prefix: string;
+  place: ContactPlace["bottle"];
+}
+
+// The painted bottle's size, and where its paper takes the word.
+const BOTTLE = { width: 130, height: 49, wordX: -16, wordY: 5, size: 15 };
+
+const { prefix, place: bottle } = Astro.props;
+const id = idsOf(prefix);
+const paint = paintsOf(prefix);
+---
+
+<g class="contact">
+  <g transform={`translate(${bottle.at.join(" ")}) rotate(${bottle.turn}) scale(${bottle.scale})`} filter={paint("shadow")}>
+    <g class="bottle">
+      <a href={`#${id("cloud")}`} aria-haspopup="dialog">
+        <image href={bottleArt.src} x={-BOTTLE.width / 2} y={-BOTTLE.height / 2} width={BOTTLE.width} height={BOTTLE.height}></image>
+        <text x={BOTTLE.wordX} y={BOTTLE.wordY} font-size={BOTTLE.size} text-anchor="middle">{CONTACT_WORDS.bottle}</text>
+      </a>
+    </g>
+  </g>
+</g>

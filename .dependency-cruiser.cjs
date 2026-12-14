@@ -30,6 +30,13 @@ module.exports = {
       to: { path: "^core/" },
     },
     {
+      name: "site-and-worker-apart",
+      severity: "error",
+      comment: "The site and the Worker import nothing from each other.",
+      from: { path: "^(site|worker)/" },
+      to: { path: "^(site|worker)/", pathNot: "^$1/" },
+    },
+    {
       name: "no-circular",
       severity: "error",
       comment: "No import cycles.",

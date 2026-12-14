@@ -4,8 +4,10 @@ import rib from "../art/rib.webp";
 import weed from "../art/weed-2.webp";
 import { centreLine, linePath, STILL } from "../scene/limb.ts";
 import "../scene/scene.css";
+import Bottle from "./Bottle.astro";
 import Creature from "./Creature.astro";
 import Frame from "./Frame.astro";
+import InkCloud from "./InkCloud.astro";
 import { loadMeasure } from "./measure.ts";
 import { idsOf, paintsOf } from "./paint.ts";
 import Rows from "./Rows.astro";
@@ -47,7 +49,11 @@ const LINK_REACH = `#${TALL.id} a text { pointer-events: bounding-box; }`;
     <Rows blocks={ownerBlocks} lineId={id("rib-line")} line={ribLine} />
   </g>
 
-  <Creature prefix={TALL.id} arms={TALL.arms} words={words} body={TALL.body} eyes={TALL.eyes} />
+  <Creature prefix={TALL.id} arms={TALL.arms} words={words} body={TALL.body} eyes={TALL.eyes}>
+    <InkCloud slot="beneath-body" prefix={TALL.id} place={TALL.contact} />
+  </Creature>
 
   <Tattoos prefix={TALL.id} profileLink={ownerMark.profileLink} places={TALL.tattoos} />
+
+  <Bottle prefix={TALL.id} place={TALL.contact.bottle} />
 </Frame>
