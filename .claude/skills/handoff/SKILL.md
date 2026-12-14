@@ -15,11 +15,15 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 - The site is live at pumblechook.com, a Custom Domain on the `pumblechook` Worker, with Preview builds on. Redirect rules and proxied `100::` placeholder records send pumblechook.dev, its subdomains, and `www.pumblechook.com` to `https://pumblechook.com/`. Web Analytics injects its beacon automatically. 0-RTT is on for the pumblechook.com zone. The repository is public: code under MIT (`LICENSE-CODE`), art and wording all rights reserved (`LICENSE`).
 - The scene's pieces and layouts are in `docs/image-spec.md`; the art method is in `docs/architecture.md`, section 9. In `.claude/launch.json`, `site` runs `astro dev` on port 4321 and `built` runs `npm run preview` on port 8787.
 - `docs/content.md` is signed off, and the reference screenshots are in `docs/reference/`.
-- Image generation spend is approved up to $10 for the look-adjustments batch (body, weed, bone).
+- Image generation spend is approved for the contact mockup round; report the cost after.
 
 ## Next
 
-Nothing is planned. New work starts from the CEO.
+Contact, issue 30: a bottle opens a chat with the creature inside an ink cloud, and an approved draft is emailed to the owner. The issue holds the CEO's decisions and the order of work.
+
+- The mockup round waits on the CEO's eye, on the `contact-mockup` branch. Its candidate pieces are in `site/art/` (`bottle-a`, `bottle-b`, `bottle-c`, `ink`, `parchment`); the page uses none of them yet. Delete the ones not picked.
+- After the look is signed off: bottle, cloud, and chat on a Preview with canned replies; then the Worker, the model, and the email.
+- The CEO still owes an OpenRouter key with a daily credit limit, the inbox to send to, and the wording.
 
 ## Parked
 
@@ -45,3 +49,5 @@ Nothing is planned. New work starts from the CEO.
 - Chrome paints nothing from defs inside a hidden SVG. Each composition keeps its own defs, and every id starts with the composition's name.
 - `getByText` also finds the hidden composition's words; add `.filter({ visible: true })`.
 - A Preview answers a plain request for an unknown path with 404; a browser's navigation gets the page.
+- The simple-code hook checks every code file written, scratch scripts included.
+- The `image` skill's script takes a prompt, `--aspect`, and `--out` only.
