@@ -21,7 +21,7 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 
 Contact, issue 30: a bottle opens a chat with the creature inside an ink cloud, and an approved draft is emailed to the owner. The issue holds the CEO's decisions and the order of work.
 
-- The mockup round waits on the CEO's eye, on the `contact-mockup` branch. Its candidate pieces are in `site/art/` (`bottle-a`, `bottle-b`, `bottle-c`, `ink`, `parchment`); the page uses none of them yet. Delete the ones not picked.
+- The mockup round waits on the CEO's eye, on the `contact-mockup` branch. Its candidate pieces are in `site/art/` (`bottle-a1`, `bottle-a2`, `bottle-a3`, `ink`, `parchment`); the page uses none of them yet. Delete the ones not picked.
 - After the look is signed off: bottle, cloud, and chat on a Preview with canned replies; then the Worker, the model, and the email.
 - The CEO still owes an OpenRouter key with a daily credit limit, the inbox to send to, and the wording.
 
