@@ -246,8 +246,8 @@ export function runChat(scene: Element, botCheck: BotCheck): void {
       return;
     }
     state.draft = null;
-    enter("sent");
     say("creature", words.sent);
+    enter("sent");
     focusPhase();
   }
 

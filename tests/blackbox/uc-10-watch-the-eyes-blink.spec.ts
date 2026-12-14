@@ -20,7 +20,7 @@ async function seesBlink(samplePaint: () => Promise<number>, dip: number): Promi
   return false;
 }
 
-test("UC-10 the creature's eyes close and reopen", async ({ page, browser }) => {
+test("UC-10 the creature's eyes and a dweller's close and reopen", async ({ page, browser }) => {
   test.slow();
   await page.goto("/");
   const eye = partOf(await pictureArea(page), LARGE_EYE);
@@ -29,24 +29,17 @@ test("UC-10 the creature's eyes close and reopen", async ({ page, browser }) => 
   // The open eye is yellow; its lid is not.
   expect(await shareOfPaint(page, sheet, eye, "yellow")).toBeGreaterThan(0.5);
   const blinked = await seesBlink(() => shareOfPaint(page, sheet, eye, "yellow"), 0.5);
-  await sheet.close();
   expect(blinked, "the creature's eye never closed and reopened").toBe(true);
-});
 
-test.describe("still fish", () => {
   // Fish hold still with scripts off, so a blink shows alone.
-  test.use({ javaScriptEnabled: false, viewport: { width: 1920, height: 1080 } });
+  const still = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 1920, height: 1080 } });
+  await still.goto(page.url());
+  const water = partOf(await pictureArea(still), FISH_WATER);
 
-  test("UC-10 a dweller's eyes close and reopen", async ({ page, browser }) => {
-    test.slow();
-    await page.goto("/");
-    const water = partOf(await pictureArea(page), FISH_WATER);
-    const sheet = await browser.newPage();
-
-    // A fish's eye is cream; its lid is lime like its body.
-    expect(await shareOfPaint(page, sheet, water, "cream")).toBeGreaterThan(0);
-    const blinked = await seesBlink(() => shareOfPaint(page, sheet, water, "cream"), 0.93);
-    await sheet.close();
-    expect(blinked, "no fish's eye closed and reopened").toBe(true);
-  });
+  // A fish's eye is cream; its lid is lime like its body.
+  expect(await shareOfPaint(still, sheet, water, "cream")).toBeGreaterThan(0);
+  const fishBlinked = await seesBlink(() => shareOfPaint(still, sheet, water, "cream"), 0.93);
+  await sheet.close();
+  await still.close();
+  expect(fishBlinked, "no fish's eye closed and reopened").toBe(true);
 });

@@ -49,9 +49,8 @@ async function expectProjectReadable(page: Page, address: string) {
   await expect(page.getByText(project.logline)).toBeVisible();
 }
 
-test("UC-12 Tab visits every link in sheet order with a mark", async ({
-  page,
-}) => {
+test("UC-12 Tab visits every link in sheet order with a mark, and Enter opens one", async ({ page }) => {
+  await stubOutsideSites(page);
   // Stillness, so only the focus mark can differ.
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
@@ -79,10 +78,9 @@ test("UC-12 Tab visits every link in sheet order with a mark", async ({
       `no visible focus mark on ${stop.address}`,
     ).toBe(false);
   }
-});
 
-test("UC-12 Enter on a focused link opens it", async ({ page }) => {
-  await stubOutsideSites(page);
+  // Enter on a focused link opens it.
+  await page.emulateMedia({ reducedMotion: null });
   await page.goto("/");
   const firstProject = projects[0];
   const nameLink = page.getByRole("link", { name: firstProject.name, exact: true });

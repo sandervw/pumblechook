@@ -2,10 +2,9 @@ import { expect, test } from "@playwright/test";
 import { projects } from "./support/content";
 import { countWords, reachArm } from "./support/visitor";
 
-for (const project of projects) {
-  test(`UC-03 ${project.name} logline reads word for word`, async ({
-    page,
-  }) => {
+test("UC-03 every logline reads word for word", async ({ page }) => {
+  test.slow();
+  for (const project of projects) {
     await page.goto("/");
     const nameLink = page.getByRole("link", { name: project.name, exact: true });
     // The repository link may follow the logline closely.
@@ -27,5 +26,5 @@ for (const project of projects) {
     await page.waitForTimeout(2000);
     await expect(nameLink).toBeVisible();
     await expect(logline).toBeVisible();
-  });
-}
+  }
+});

@@ -4,9 +4,9 @@ import { followAndReturn, linkTo, reachArm, stubOutsideSites } from "./support/v
 
 const publicProjects = projects.filter((project) => project.repositoryLink);
 
-for (const project of publicProjects) {
-  test(`UC-05 ${project.name} offers its repository link`, async ({ page }) => {
-    await stubOutsideSites(page);
+test("UC-05 public projects offer a repository link, private ones none", async ({ page }) => {
+  await stubOutsideSites(page);
+  for (const project of publicProjects) {
     await page.goto("/");
     const address = project.repositoryLink ?? "";
     const codeLink = linkTo(page, address);
@@ -16,10 +16,8 @@ for (const project of publicProjects) {
     await expect(codeLink).toBeVisible();
     await expect(codeLink).toHaveText("(code)");
     await followAndReturn(page, codeLink, address);
-  });
-}
+  }
 
-test("UC-05 private projects offer no repository link", async ({ page }) => {
   await page.goto("/");
   const codeLinks = page.getByRole("link").filter({ hasText: "(code)" });
   await expect(codeLinks).toHaveCount(publicProjects.length);
