@@ -20,10 +20,10 @@ Current state and next work. Rewrite this file (`.claude/skills/handoff/SKILL.md
 
 Contact, issue 30: a bottle opens a chat with the creature inside an ink cloud, and an approved draft is emailed to the owner. The issue holds the CEO's decisions and the order of work.
 
-- The test build is on `contact-mockup`, unpushed: the scene pieces, `core/contact/`, and `worker/`. It runs locally with `built`; the git-ignored `.dev.vars` holds the local secrets, and local mail is only written under `.wrangler/tmp/email/`.
-- It waits on the CEO's walkthrough: the creature's voice, the wording, the sway, and the swell.
-- The three Worker secrets sit on an undeployed version of the Worker and on the Preview base config. The `pumblechook` Turnstile widget covers pumblechook.com and the workers.dev Previews.
-- Then: black-box specs for UC-18 to UC-28, the three reviews, the PR, and the CEO's yes to merge.
+- It is PR 31 on `contact-mockup`: the scene pieces, the chat script in `site/chat/`, `core/contact/`, and `worker/`. The CEO approved its walkthrough. UC-18 to UC-29 have specs.
+- It waits on the CEO's yes to merge, which puts it live.
+- It runs locally with `built`; the git-ignored `.dev.vars` holds the local secrets, and local mail is only written under `.wrangler/tmp/email/`. A local build prints Cloudflare's test bot-check key; Workers Builds prints the site's own.
+- The three Worker secrets sit on an undeployed version of the Worker and on the Preview base config. The `pumblechook` Turnstile widget covers pumblechook.com and the workers.dev Previews. The site's OpenRouter key has a daily limit of one dollar.
 - The owner's inbox stays a Worker secret; code alone fixes the recipient. Email Sending is on for pumblechook.com, and the inbox is a verified destination.
 
 ## Parked

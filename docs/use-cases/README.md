@@ -13,7 +13,7 @@ Words used here: the **scene** is the whole picture; the **creature** is its cen
 | Visiting | [visiting.md](visiting.md) | UC-01 to UC-08, UC-17 |
 | Motion | [motion.md](motion.md) | UC-09 to UC-11, UC-16 |
 | Access | [access.md](access.md) | UC-12 to UC-15 |
-| Contact | [contact.md](contact.md) | UC-18 to UC-28 |
+| Contact | [contact.md](contact.md) | UC-18 to UC-29 |
 
 UC-08 runs against the live site only. Every other use case runs against a local build.
 

@@ -23,3 +23,5 @@ These use cases run against a local build with a stand-in creature: the tester a
 **UC-27 Chat on a phone.** Steps: open the site on a phone screen; tap the bottle; send a line. Expected: the bottle floats past the tip of the third arm; the ink covers most of the screen below the creature's body; every line and button can be read and tapped without a pinch; the page does not scroll sideways.
 
 **UC-28 Chat with motion off.** Steps: set the device to reduce motion; open the site; watch the bottle for ten seconds; follow "Contact". Expected: the bottle does not move; the ink and the opening line appear at once, without swelling.
+
+**UC-29 Change a draft in a full chat.** Steps: have the stand-in offer its draft only after the visitor's tenth line; send ten lines; choose "Change it"; change the message; choose "Send it". Expected: the form appears holding the draft's four values; one draft goes out with the changed message, with no further line to the creature; the sent line can be read.

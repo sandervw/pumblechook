@@ -15,6 +15,26 @@ export const ownerMark = {
   profileLink: "https://github.com/sandervw",
 };
 
+/** The contact lines and labels from the content sheet. */
+export const contact = {
+  bottle: "Contact",
+  openingLine: "Need to get in touch with Sander?",
+  entryHint: "Say something…",
+  sendLine: "Send",
+  close: "(close)",
+  waiting: "...",
+  noteHeading: "To Sander",
+  noteSender: "from",
+  sendIt: "Send it",
+  changeIt: "Change it",
+  changeHint: "Say what to change…",
+  sent: "It is on its way up. He will answer from his own address.",
+  failed: "The line went slack. Try that again.",
+  tooFast: "Slow down. I only have so many arms.",
+  formIntro: "My voice is gone for now. Write it down and I will carry it up.",
+  formFields: ["Name", "Company", "Email", "Message"],
+};
+
 /** The five projects, in content-sheet order. */
 export const projects: Project[] = [
   {
