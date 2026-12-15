@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
 import { FIRST_DRAFT, button, openChat, sendLine, shown, standInCreature } from "./support/contact";
 import { contact } from "./support/content";
-import { DESKTOP_WINDOW } from "./support/visitor";
+import { STILL_DESKTOP } from "./support/visitor";
 
 const LINES_BEFORE_THE_DRAFT = 9;
 const CHANGED_MESSAGE = "Hello Sander, make it a long project next autumn.";
 
-test.use({ viewport: DESKTOP_WINDOW });
+// Motion off skips the swell; UC-19 watches it.
+test.use(STILL_DESKTOP);
 
 test("UC-29 changing a draft in a full chat opens the form holding the draft", async ({ page }) => {
   const asks = Array.from({ length: LINES_BEFORE_THE_DRAFT }, (_, line) => ({ words: `Go on, ${line + 1}.`, draft: null }));

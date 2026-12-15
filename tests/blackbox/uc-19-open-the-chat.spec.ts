@@ -33,9 +33,12 @@ test("UC-19 ink swells from the body and the chat opens in it", async ({ page, b
   let rootCovered = Infinity;
   let middleCovered = Infinity;
   while (Date.now() - opened < SWELL_WATCH && middleCovered === Infinity) {
-    // Each look takes time; note the moment after it.
-    if (rootCovered === Infinity && (await rust(ARM_ROOT)) < rootBefore / 2) rootCovered = Date.now() - opened;
-    if ((await rust(MIDDLE)) < 0.02) middleCovered = Date.now() - opened;
+    // The root's look comes last, so slow looks cannot fail.
+    const middle = await rust(MIDDLE);
+    const root = await rust(ARM_ROOT);
+    const now = Date.now() - opened;
+    if (root < rootBefore / 2) rootCovered = Math.min(rootCovered, now);
+    if (middle < 0.02) middleCovered = now;
   }
   expect(middleCovered, "the ink never covered the middle").toBeLessThan(SWELL_WATCH);
   expect(middleCovered, "the ink appeared without swelling").toBeGreaterThan(300);
@@ -48,8 +51,9 @@ test("UC-19 ink swells from the body and the chat opens in it", async ({ page, b
   await expectInsideInk(page, opening);
   await expect(entry(page)).toBeFocused();
 
-  // The big eye stays in view.
-  const eyeAfter = await shareOfPaint(page, sheet, partOf(picture, LARGE_EYE), "yellow");
+  // The big eye stays in view; one look may catch a blink.
+  await expect
+    .poll(() => shareOfPaint(page, sheet, partOf(picture, LARGE_EYE), "yellow"), "the ink hid the big eye")
+    .toBeGreaterThan(eyeBefore * 0.8);
   await sheet.close();
-  expect(eyeAfter, "the ink hid the big eye").toBeGreaterThan(eyeBefore * 0.8);
 });

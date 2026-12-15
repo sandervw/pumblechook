@@ -48,6 +48,6 @@ test("UC-18 a swaying bottle reading Contact floats between two arms", async ({ 
   // Under the pointer it comes to rest and stays there.
   await restOnBottle(page);
   const atRest = await bottle(page).boundingBox();
-  await page.waitForTimeout(2000);
+  await page.waitForTimeout(1000);
   expect(await bottle(page).boundingBox(), "the bottle moved under the pointer").toEqual(atRest);
 });

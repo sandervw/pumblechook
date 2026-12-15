@@ -125,7 +125,7 @@ export async function restOnBottle(page: Page) {
     const before = await bottle(page).boundingBox();
     await page.waitForTimeout(300);
     expect(await bottle(page).boundingBox()).toEqual(before);
-  }).toPass({ timeout: 3000 });
+  }).toPass({ timeout: 5000 });
 }
 
 /** Checks a thing on the page lies inside the dark ink. */

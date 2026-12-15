@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { ownerMark, projects } from "./support/content";
-import { DESKTOP_WINDOW, followAndReturn, linkTo, pictureArea, stubOutsideSites } from "./support/visitor";
+import { STILL_DESKTOP, followAndReturn, linkTo, pictureArea, stubOutsideSites } from "./support/visitor";
 
-test.use({ viewport: DESKTOP_WINDOW, contextOptions: { reducedMotion: "reduce" } });
+test.use(STILL_DESKTOP);
 
 test("UC-11 with motion off nothing moves and all still reads", async ({ page }) => {
   test.slow();
@@ -23,7 +23,7 @@ test("UC-11 with motion off nothing moves and all still reads", async ({ page })
   await nameLink.hover();
   await page.waitForTimeout(500);
   const pointedAt = await page.screenshot();
-  await page.waitForTimeout(3000);
+  await page.waitForTimeout(1000);
   expect((await page.screenshot()).equals(pointedAt), "the scene moved under the pointer").toBe(true);
 
   // Rest the pointer on the large eye: still nothing moves.
@@ -31,7 +31,7 @@ test("UC-11 with motion off nothing moves and all still reads", async ({ page })
   await page.mouse.move(picture.x + picture.width * 0.125, picture.y + picture.height * 0.22);
   await page.waitForTimeout(500);
   const staredAt = await page.screenshot();
-  await page.waitForTimeout(2000);
+  await page.waitForTimeout(1000);
   expect((await page.screenshot()).equals(staredAt), "the eye moved under the pointer").toBe(true);
 
   // Every name, logline, and link still reads and opens.

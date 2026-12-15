@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
 import { entry, expectInsideInk, openChat, sendLine, shown, standInCreature } from "./support/contact";
 import { contact } from "./support/content";
-import { DESKTOP_WINDOW } from "./support/visitor";
+import { STILL_DESKTOP } from "./support/visitor";
 
 const VISITOR_LINE = "Hello down there, who are you?";
 const CREATURE_REPLY = "Something with many arms. What would you like to tell Sander?";
 
-test.use({ viewport: DESKTOP_WINDOW });
+// Motion off skips the swell; UC-19 watches it.
+test.use(STILL_DESKTOP);
 
 test("UC-20 a line and its reply appear inside the ink", async ({ page }) => {
   const exchange = await standInCreature(page, [{ words: CREATURE_REPLY, draft: null }]);

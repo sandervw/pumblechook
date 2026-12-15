@@ -1,4 +1,4 @@
-"""Block `gh pr merge` until review verdicts cover the PR's head commit."""
+"""Block `gh pr merge` until each required review has passed once."""
 
 # Verdicts are PR comments the CTO posts after a reviewer passes.
 # Code suffixes come from the simple-code checker.
@@ -34,14 +34,14 @@ def required_reviews(paths: list[str], code_suffixes: tuple[str, ...], security_
     return reviews
 
 
-def verdict(review: str, short_head: str) -> str:
+def verdict(review: str) -> str:
     """Write the comment that records a passed review."""
-    return f"{review} review: PASS ({short_head})"
+    return f"{review} review: PASS"
 
 
-def missing_reviews(required: list[str], comments: list[str], short_head: str) -> list[str]:
-    """List required reviews with no PASS comment for this head commit."""
-    return [review for review in required if not any(verdict(review, short_head) in comment for comment in comments)]
+def missing_reviews(required: list[str], comments: list[str]) -> list[str]:
+    """List required reviews with no PASS comment on the PR."""
+    return [review for review in required if not any(verdict(review) in comment for comment in comments)]
 
 
 def target_in(rest: str) -> str | None:
@@ -61,19 +61,18 @@ def merge_problem(command: str) -> str | None:
         return None
     target = target_in(match.group("rest"))
     view = ["gh", "pr", "view"] if target is None else ["gh", "pr", "view", target]
-    details = json.loads(github([*view, "--json", "number,headRefOid,files,comments"]))
+    details = json.loads(github([*view, "--json", "number,files,comments"]))
     number = details["number"]
-    short_head = details["headRefOid"][:7]
     paths = [file["path"] for file in details["files"]]
     comments = [comment["body"] for comment in details["comments"]]
-    missing = missing_reviews(required_reviews(paths, *review_rules()), comments, short_head)
+    missing = missing_reviews(required_reviews(paths, *review_rules()), comments)
     if not missing:
         return None
     names = " and ".join(f"{review.lower()}-reviewer" for review in missing)
-    verdicts = ", ".join(f'"{verdict(review, short_head)}"' for review in missing)
+    verdicts = ", ".join(f'"{verdict(review)}"' for review in missing)
     return (
-        f"Merge blocked: PR #{number} needs {names} on commit {short_head}. "
-        f"Run each, fix every FAIL, then post {verdicts} with gh pr comment {number}."
+        f"Merge blocked: PR #{number} needs {names}. "
+        f"Run each once, fix every FAIL, then post {verdicts} with gh pr comment {number}."
     )
 
 

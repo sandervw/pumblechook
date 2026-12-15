@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { CHANGED_DRAFT, FIRST_DRAFT, button, entry, reachNote, sendLine, shown, standInCreature } from "./support/contact";
 import { contact } from "./support/content";
-import { DESKTOP_WINDOW } from "./support/visitor";
+import { STILL_DESKTOP } from "./support/visitor";
 
 const CHANGE = "Make it a long project next autumn.";
 
-test.use({ viewport: DESKTOP_WINDOW });
+// Motion off skips the swell; UC-19 watches it.
+test.use(STILL_DESKTOP);
 
 test("UC-22 a change goes to the creature and the new draft replaces the note", async ({ page }) => {
   const exchange = await standInCreature(page, [

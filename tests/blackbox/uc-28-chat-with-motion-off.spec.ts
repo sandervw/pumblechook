@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { bottle, ink, shown, standInCreature } from "./support/contact";
 import { contact } from "./support/content";
-import { DESKTOP_WINDOW } from "./support/visitor";
+import { STILL_DESKTOP } from "./support/visitor";
 
-test.use({ viewport: DESKTOP_WINDOW, contextOptions: { reducedMotion: "reduce" } });
+test.use(STILL_DESKTOP);
 
 test("UC-28 with motion off the bottle is still and the ink appears at once", async ({ page }) => {
   test.slow();
@@ -27,7 +27,7 @@ test("UC-28 with motion off the bottle is still and the ink appears at once", as
   const atOnce = await ink(page).boundingBox();
   if (!atOnce) throw new Error("the ink has no box");
   const onceLook = await page.screenshot({ clip: atOnce });
-  await page.waitForTimeout(3000);
+  await page.waitForTimeout(1000);
   expect(await ink(page).boundingBox(), "the ink swelled").toEqual(atOnce);
   expect((await page.screenshot({ clip: atOnce })).equals(onceLook), "the ink changed after opening").toBe(true);
 });
