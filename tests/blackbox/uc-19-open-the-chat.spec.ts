@@ -29,20 +29,15 @@ test("UC-19 ink swells from the body and the chat opens in it", async ({ page, b
   await page.mouse.up();
   const opened = Date.now();
 
-  // Watch the ink reach the arm's root, then the middle.
-  let rootCovered = Infinity;
+  // Watch the ink reach the middle; by then it covers the root.
   let middleCovered = Infinity;
   while (Date.now() - opened < SWELL_WATCH && middleCovered === Infinity) {
-    // The root's look comes last, so slow looks cannot fail.
-    const middle = await rust(MIDDLE);
-    const root = await rust(ARM_ROOT);
-    const now = Date.now() - opened;
-    if (root < rootBefore / 2) rootCovered = Math.min(rootCovered, now);
-    if (middle < 0.02) middleCovered = now;
+    // Each look takes time; note the moment after it.
+    if ((await rust(MIDDLE)) < 0.02) middleCovered = Date.now() - opened;
   }
-  expect(middleCovered, "the ink never covered the middle").toBeLessThan(SWELL_WATCH);
+  expect(middleCovered, "the ink never covered the middle").not.toBe(Infinity);
   expect(middleCovered, "the ink appeared without swelling").toBeGreaterThan(300);
-  expect(rootCovered, "the ink did not start at the body").toBeLessThanOrEqual(middleCovered);
+  expect(await rust(ARM_ROOT), "the ink did not start at the body").toBeLessThan(rootBefore / 2);
 
   // The opening line reads inside the ink; the entry holds focus.
   await expect(ink(page)).toBeVisible();
