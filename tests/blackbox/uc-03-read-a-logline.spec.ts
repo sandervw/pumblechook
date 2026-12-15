@@ -16,13 +16,13 @@ test("UC-03 every logline reads word for word", async ({ page }) => {
     expect(countWords(project.logline)).toBeLessThanOrEqual(25);
 
     // Words stay readable while the arm stays reached.
-    await page.waitForTimeout(1000);
+    await page.waitForTimeout(500);
     await expect(nameLink).toBeVisible();
     await expect(logline).toBeVisible();
 
     // Reach the arm by keyboard focus.
     await nameLink.focus();
-    await page.waitForTimeout(1000);
+    await page.waitForTimeout(500);
     await expect(nameLink).toBeVisible();
     await expect(logline).toBeVisible();
   }

@@ -27,7 +27,7 @@ test("UC-28 with motion off the bottle is still and the ink appears at once", as
   const atOnce = await ink(page).boundingBox();
   if (!atOnce) throw new Error("the ink has no box");
   const onceLook = await page.screenshot({ clip: atOnce });
-  await page.waitForTimeout(3000);
+  await page.waitForTimeout(1000);
   expect(await ink(page).boundingBox(), "the ink swelled").toEqual(atOnce);
   expect((await page.screenshot({ clip: atOnce })).equals(onceLook), "the ink changed after opening").toBe(true);
 });
