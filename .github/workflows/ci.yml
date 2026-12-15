@@ -47,11 +47,33 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Integration tests
+        run: npm run test:integration
+
+  # Four tests at once starve a runner, so three runners share them.
+  blackbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/3", "2/3", "3/3"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
       - name: Install the test browser
         run: npx playwright install --with-deps chromium
 
       - name: Black-box tests
-        run: npx playwright test --project=local
-
-      - name: Integration tests
-        run: npm run test:integration
+        run: npx playwright test --project=local --shard=${{ matrix.shard }}
