@@ -1,6 +1,9 @@
 ---
 // The bottle with its message; following it opens the ink cloud.
-import bottleArt from "../art/bottle.webp";
+import corkArt from "../art/bottle-cork.webp";
+import mouthArt from "../art/bottle-mouth.webp";
+import paperArt from "../art/bottle-paper.webp";
+import glassArt from "../art/bottle.webp";
 import { CONTACT_WORDS } from "../content/contact.ts";
 import "../scene/contact.css";
 import type { ContactPlace } from "./contact-shapes.ts";
@@ -11,8 +14,12 @@ interface Props {
   place: ContactPlace["bottle"];
 }
 
-// The painted bottle's size, and where its paper takes the word.
-const BOTTLE = { width: 130, height: 49, wordX: -16, wordY: 5, size: 15 };
+// The bottle's pieces, bottom first; the cork sits between mouth and glass.
+const MOUTH = { href: mouthArt.src, x: 55.5, y: -22.2, width: 7.6, height: 44.3 };
+const PAPER = { href: paperArt.src, x: -50.9, y: -15.6, width: 58, height: 31.2 };
+const WORD = { x: -21.9, y: 5, size: 15 };
+const CORK = { href: corkArt.src, x: 46.8, y: -8, width: 20, height: 15.3 };
+const GLASS = { href: glassArt.src, x: -66.9, y: -22.2, width: 130, height: 44.3 };
 
 const { prefix, place: bottle } = Astro.props;
 const id = idsOf(prefix);
@@ -23,8 +30,11 @@ const paint = paintsOf(prefix);
   <g transform={`translate(${bottle.at.join(" ")}) rotate(${bottle.turn}) scale(${bottle.scale})`} filter={paint("shadow")}>
     <g class="bottle">
       <a href={`#${id("cloud")}`} aria-haspopup="dialog">
-        <image href={bottleArt.src} x={-BOTTLE.width / 2} y={-BOTTLE.height / 2} width={BOTTLE.width} height={BOTTLE.height}></image>
-        <text x={BOTTLE.wordX} y={BOTTLE.wordY} font-size={BOTTLE.size} text-anchor="middle">{CONTACT_WORDS.bottle}</text>
+        <image {...MOUTH}></image>
+        <image {...PAPER}></image>
+        <text x={WORD.x} y={WORD.y} font-size={WORD.size} text-anchor="middle">{CONTACT_WORDS.bottle}</text>
+        <image {...CORK}></image>
+        <image {...GLASS}></image>
       </a>
     </g>
   </g>

@@ -41,7 +41,7 @@ The scene is a stack of separate pieces:
 - The body: the outline of a painted piece, filled from a painted sheet.
 - Two eyes, each an eyeball under its own lid: cut from painted sheets.
 - Three painted fish, repeated to make the swarm.
-- The bottle: painted whole.
+- The bottle: four painted pieces, stacked: the mouth, the paper, the cork, and the see-through glass over them.
 - The ink cloud: cut from a painted sheet of ink by outlines drawn in code.
 - The note: cut from a painted sheet of parchment.
 
@@ -78,7 +78,7 @@ Six to ten lime-green fish slide back and forth in one patch of water, turning r
 
 ## Bottle
 
-A corked bottle of moss-green glass floats in the open water past the tip of the fourth arm, below the third. A sheet of worn parchment lies inside it, tinted faintly green by the glass, with one corner curled over. The paper carries the word *Contact* as real text, underlined. The bottle sways slightly and unevenly, on a rhythm of its own, and stops while a pointer rests on it.
+A corked bottle of moss-green glass floats in the open water past the tip of the fourth arm, below the third. A torn scrap of worn parchment lies inside it, clear of the glass's sides and tinted green by the glass; its four sides are uneven and no corner is square. The cork passes through the lip: green inside the neck, bare outside it. The paper carries the word *Contact* as real text, underlined. The bottle sways slightly and unevenly, on a rhythm of its own, and stops while a pointer rests on it.
 
 ## Ink cloud
 
