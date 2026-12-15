@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { bottle, ink, shown, standInCreature } from "./support/contact";
 import { contact } from "./support/content";
-import { DESKTOP_WINDOW } from "./support/visitor";
+import { STILL_DESKTOP } from "./support/visitor";
 
-test.use({ viewport: DESKTOP_WINDOW, contextOptions: { reducedMotion: "reduce" } });
+test.use(STILL_DESKTOP);
 
 test("UC-28 with motion off the bottle is still and the ink appears at once", async ({ page }) => {
   test.slow();

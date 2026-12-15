@@ -6,6 +6,9 @@ export const PAGE_TITLE = "Pumblechook";
 /** The desktop window most specs use. */
 export const DESKTOP_WINDOW = { width: 1280, height: 800 };
 
+/** A desktop window on a device set to reduce motion. */
+export const STILL_DESKTOP = { viewport: DESKTOP_WINDOW, contextOptions: { reducedMotion: "reduce" } } as const;
+
 /** Empty water between two arms, as shares of the picture. */
 export const EMPTY_WATER = [0.37, 0.78, 0.38, 0.79];
 

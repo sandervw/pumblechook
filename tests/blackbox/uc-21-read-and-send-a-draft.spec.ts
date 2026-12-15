@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { FIRST_DRAFT, button, entry, ink, reachNote, shown, standInCreature } from "./support/contact";
 import { contact } from "./support/content";
-import { DESKTOP_WINDOW } from "./support/visitor";
+import { STILL_DESKTOP } from "./support/visitor";
 
-test.use({ viewport: DESKTOP_WINDOW });
+// Motion off skips the swell; UC-19 watches it.
+test.use(STILL_DESKTOP);
 
 test("UC-21 the note shows the draft and Send it sends it once", async ({ page }) => {
   const exchange = await standInCreature(page, [{ words: "Here is what I will carry up.", draft: FIRST_DRAFT }]);

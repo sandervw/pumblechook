@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { ownerMark, projects } from "./support/content";
-import { DESKTOP_WINDOW, followAndReturn, linkTo, pictureArea, stubOutsideSites } from "./support/visitor";
+import { STILL_DESKTOP, followAndReturn, linkTo, pictureArea, stubOutsideSites } from "./support/visitor";
 
-test.use({ viewport: DESKTOP_WINDOW, contextOptions: { reducedMotion: "reduce" } });
+test.use(STILL_DESKTOP);
 
 test("UC-11 with motion off nothing moves and all still reads", async ({ page }) => {
   test.slow();

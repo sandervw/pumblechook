@@ -6,8 +6,8 @@ const publicProjects = projects.filter((project) => project.repositoryLink);
 
 test("UC-05 public projects offer a repository link, private ones none", async ({ page }) => {
   await stubOutsideSites(page);
+  await page.goto("/");
   for (const project of publicProjects) {
-    await page.goto("/");
     const address = project.repositoryLink ?? "";
     const codeLink = linkTo(page, address);
 
@@ -18,7 +18,6 @@ test("UC-05 public projects offer a repository link, private ones none", async (
     await followAndReturn(page, codeLink, address);
   }
 
-  await page.goto("/");
   const codeLinks = page.getByRole("link").filter({ hasText: "(code)" });
   await expect(codeLinks).toHaveCount(publicProjects.length);
 

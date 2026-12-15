@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { FIRST_DRAFT, button, openChat, sendLine, shown, standInCreature } from "./support/contact";
 import { contact } from "./support/content";
-import { DESKTOP_WINDOW } from "./support/visitor";
+import { STILL_DESKTOP } from "./support/visitor";
 
-test.use({ viewport: DESKTOP_WINDOW });
+// Motion off skips the swell; UC-19 watches it.
+test.use(STILL_DESKTOP);
 
 test("UC-24 with no voice the creature offers a form that sends", async ({ page }) => {
   const exchange = await standInCreature(page, [{ status: 503, error: "cannot reply" }]);
