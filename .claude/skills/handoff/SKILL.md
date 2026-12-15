@@ -33,7 +33,7 @@ Nothing is planned. New work starts from the CEO.
 
 ## Gotchas
 
-- `gh pr merge` is blocked by `.claude/hooks/require_reviews.py` until the review PASS comments name the head commit. Re-review after every push. The hook also trips on any Bash command that merely contains that text.
+- `gh pr merge` is blocked by `.claude/hooks/require_reviews.py` until each required review has a PASS comment on the PR. The hook also trips on any Bash command that merely contains that text.
 - `.claude/hooks/trim_docs.py` blocks the first commit of any changed Markdown; reread the named docs, then commit again.
 - An unquoted `: ` in an agent `description` breaks loading. Agent, skill, and hook changes need a session restart.
 - The blackbox-tester can run only what `.claude/project.json` allows. Escape backslashes in its `safeFlags` regexes as `\\`. In a worktree it can neither write specs nor report; run it from the main checkout.

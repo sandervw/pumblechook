@@ -8,6 +8,9 @@ const LIVE_SPECS = "**/*.live.spec.ts";
 export default defineConfig({
   testDir: "tests/blackbox",
   forbidOnly: Boolean(process.env.CI),
+  // The 90-second limit is the CEO's; make tests faster instead.
+  globalTimeout: 90_000,
+  workers: process.env.CI ? "100%" : undefined,
   reporter: "list",
   projects: [
     { name: "local", testIgnore: LIVE_SPECS, use: { baseURL: LOCAL_ADDRESS } },
